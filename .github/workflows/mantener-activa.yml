@@ -1,0 +1,17 @@
+# Consulta la base de datos cada 3 días para que Supabase (plan gratuito) no la pause por falta de uso.
+name: Mantener activa la base de datos
+on:
+  schedule:
+    - cron: "0 13 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar la base
+        run: |
+          URL=$(grep -o "https://[a-z0-9]*\.supabase\.co" config.js | head -1)
+          KEY=$(grep -o "supabaseKey: *'[^']*'" config.js | sed "s/.*'\(.*\)'/\1/")
+          curl -fsS "$URL/rest/v1/beneficios_publicos?select=id&limit=1" -H "apikey: $KEY" > /dev/null
+          echo "Base consultada correctamente"
