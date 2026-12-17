@@ -1,0 +1,1364 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5B35D5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"></head><body><title>Convenios Cooprudea Social</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Sitio de beneficios y convenios de una cooperativa universitaria, con zona interna para el equipo: lista de convenios, formulario con campos obligatorios, hojas de ruta, contactos, reportes y exportación a Excel. Verde y naranja, tono cercano. Parecido a un catálogo de beneficios para asociados con un panel de gestión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Concepto: sitio de beneficios cálido y abierto (foto, titulares grandes, botones redondos) y una zona interna sobria con las mismas tipografías y colores. */
+:root{
+  --brand:#5B35D5; --brand-deep:#2B1A78; --brand-soft:#ECE7FB; --tint:#F4F2FB; --accent:#2DD4B4; --accent-ink:#0B7F6B; --accent-soft:#D9F7F0; --navy:#1C1A4A;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F3F1FA; --line:#E2DEF2; --fg:#1C1A3A; --muted:#625F80;
+  --ok:#2E7D32; --ok-bg:#E4F2E5; --warn:#9A5B00; --warn-bg:#FFF0D6; --info:#27597F; --info-bg:#E2EEF7;
+  --bad:#B3261E; --bad-bg:#FBE4E2; --idle:#625F80; --idle-bg:#ECEAF4; --pros:#B0398A; --pros-bg:#F8E4F1;
+  --on-brand:#FFFFFF; --on-accent:#06322B; --band:#1C1A4A; --on-band:#FFFFFF;
+  --mono-bg:90%; --mono-fg:26%;
+  --shadow:0 1px 2px rgba(40,20,110,.06),0 10px 28px rgba(40,20,110,.08);
+  --f-head:"Outfit","DM Sans",system-ui,sans-serif; --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --brand:#9D84FF; --brand-deep:#CFC3FF; --brand-soft:#2A2250; --tint:#17142F; --accent:#35E0C0; --accent-ink:#35E0C0; --accent-soft:#12332E; --navy:#0F0D2B;
+  --bg:#0E0C24; --surface:#17143A; --surface-2:#1E1A48; --line:#2E2A5E; --fg:#EEEBFF; --muted:#A9A5CF;
+  --ok:#7CCB80; --ok-bg:#1B3320; --warn:#F5B14A; --warn-bg:#3A2A14; --info:#8CC0EA; --info-bg:#172A3A;
+  --bad:#F28B82; --bad-bg:#3E1D1A; --idle:#A9A5CF; --idle-bg:#27235A; --pros:#F08CCB; --pros-bg:#3A1F33;
+  --on-brand:#120A3A; --band:#0A0820; --mono-bg:24%; --mono-fg:82%;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:#9D84FF; --brand-deep:#CFC3FF; --brand-soft:#2A2250; --tint:#17142F; --accent:#35E0C0; --accent-ink:#35E0C0; --accent-soft:#12332E; --navy:#0F0D2B;
+  --bg:#0E0C24; --surface:#17143A; --surface-2:#1E1A48; --line:#2E2A5E; --fg:#EEEBFF; --muted:#A9A5CF;
+  --ok:#7CCB80; --ok-bg:#1B3320; --warn:#F5B14A; --warn-bg:#3A2A14; --info:#8CC0EA; --info-bg:#172A3A;
+  --bad:#F28B82; --bad-bg:#3E1D1A; --idle:#A9A5CF; --idle-bg:#27235A; --pros:#F08CCB; --pros-bg:#3A1F33;
+  --on-brand:#120A3A; --band:#0A0820; --mono-bg:24%; --mono-fg:82%;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;line-height:1.12;text-wrap:balance;color:var(--brand-deep)}
+h2{font-size:1.7rem;font-weight:800} h3{font-size:1.1rem;font-weight:800}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+a{color:var(--brand)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)} .small{font-size:.86rem} .tnum{font-variant-numeric:tabular-nums}
+
+/* encabezado */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:31}
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:22px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo img{height:38px;width:auto;display:block}
+.logo small{font-family:var(--f-head);font-weight:800;color:var(--brand);border-left:2px solid var(--line);padding-left:12px;line-height:1.1;font-size:.85rem}
+.nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav a,.nav button{background:none;border:0;cursor:pointer;color:var(--fg);font-weight:700;padding:9px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:.95rem}
+.nav a:hover,.nav button:hover{background:var(--surface-2)}
+.nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-deep)}
+.nav .n{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.72rem;padding:1px 7px;margin-left:6px;font-weight:800}
+.site .end{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+/* botones */
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700;display:inline-flex;gap:8px;align-items:center;min-height:42px;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.pri:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.btn.cta{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.cta:hover{filter:brightness(1.06)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:4px 14px;min-height:34px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* sitio público */
+.hero{background:linear-gradient(180deg,var(--tint),var(--bg));padding-block:46px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--f-head);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.78rem;color:var(--accent-ink);margin-bottom:10px}
+.hero h1{font-size:clamp(2.1rem,4.8vw,3.3rem);font-weight:800;letter-spacing:-.015em}
+.hero .lead{font-size:1.14rem;color:var(--muted);margin-top:14px;max-width:46ch}
+.searchbar{display:flex;gap:8px;margin-top:24px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--shadow);max-width:560px;box-sizing:border-box;width:100%}
+.searchbar input{flex:1;border:0;background:none;outline:0;min-width:0;width:0;font-size:1rem}
+.searchbar:focus-within{border-color:var(--brand)}
+.photo{position:relative;isolation:isolate}
+.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
+.photo::before{content:"";position:absolute;inset:20px -14px -14px 20px;background:var(--accent);border-radius:28px;z-index:-1;opacity:.9}
+@media (max-width:860px){.photo::before{inset:14px -8px -8px 14px}}
+.sect{padding-block:34px}
+.sect-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.cb{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:.92rem}
+.cb:hover{border-color:var(--brand)}
+.cb[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.cb span{opacity:.65;margin-left:4px;font-weight:600}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.bcard:hover{transform:translateY(-3px);border-color:var(--brand)}
+.bcard .top{display:flex;gap:14px;align-items:center}
+.mono{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;font-family:var(--f-head);font-weight:800;font-size:1.15rem;background:hsl(var(--h) 38% var(--mono-bg));color:hsl(var(--h) 55% var(--mono-fg))}
+.bcard h3{font-size:1.08rem}
+.bcard .sec{font-size:.8rem;color:var(--muted);font-weight:700}
+.bcard .ben{color:var(--fg);flex:1}
+.bcard .ben b{color:var(--accent-ink);font-weight:800}
+.bcard button.more{align-self:flex-start;background:none;border:0;color:var(--brand);font-weight:800;cursor:pointer;padding:4px 0;font-size:.95rem}
+.bcard button.more:hover{text-decoration:underline}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.steps3 div{display:flex;gap:14px}
+.steps3 .num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--f-head);font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+.steps3 h3{margin-bottom:4px}
+.band{background:var(--tint)}
+.cta-band{background:var(--brand);color:var(--on-brand);border-radius:28px;padding:28px 32px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.cta-band h3{color:var(--on-brand);font-size:1.4rem}
+.cta-band p{opacity:.92}
+footer.site-f{background:var(--band);color:var(--on-band);padding-block:34px;margin-top:40px}
+footer.site-f .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px}
+footer.site-f h4{color:var(--on-band);margin-bottom:8px;font-size:1rem}
+footer.site-f a{color:var(--on-band)}
+footer.site-f .legal{grid-column:1/-1;opacity:.7;font-size:.82rem;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+.logo-chip{background:#fff;border-radius:12px;padding:6px 10px;display:inline-block}
+.logo-chip img{height:30px;display:block}
+
+/* zona interna */
+main.int{padding-block:26px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head p{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.pad{padding:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 11px 2px 9px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-Activo{color:var(--ok);background:var(--ok-bg)} .p-Enformalización{color:var(--warn);background:var(--warn-bg)}
+.p-Porvalidar{color:var(--info);background:var(--info-bg)} .p-Prospecto{color:var(--pros);background:var(--pros-bg)}
+.p-Vencido{color:var(--bad);background:var(--bad-bg)} .p-Inactivo{color:var(--idle);background:var(--idle-bg)}
+.tag{display:inline-block;background:var(--surface-2);border-radius:999px;padding:1px 10px;font-size:.78rem;color:var(--muted);font-weight:700}
+.bar{height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.bar.warn i{background:var(--accent)}
+.empty{padding:36px 18px;text-align:center;color:var(--muted)}
+.grid{display:grid;gap:16px}
+.g-tiles{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.tile{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:var(--f-head);font-size:2.1rem;line-height:1;font-weight:800;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.tile span{font-size:.84rem;color:var(--muted)}
+.tile.hot b{color:var(--accent-ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbl-wrap{overflow:auto;max-height:68vh;border-radius:20px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;z-index:2;user-select:none;color:var(--muted)}
+th .req{color:var(--accent-ink)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;max-width:300px}
+tbody tr{cursor:pointer} tbody tr:hover td{background:var(--tint)}
+.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;min-width:200px}
+td.nm{font-weight:800;min-width:170px}
+td.nm small{display:block;font-weight:600;color:var(--muted)}
+.miss{color:var(--bad);font-weight:700}
+.dash{color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.inp,.sel{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;min-height:42px;min-width:0}
+.inp:focus,.sel:focus{border-color:var(--brand)}
+.inp.search{flex:1 1 220px}
+details.menu{position:relative}
+details.menu summary{list-style:none;cursor:pointer}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu .pop{position:absolute;right:0;top:48px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px 16px;z-index:15;width:270px;max-height:360px;overflow:auto}
+.pop label{display:flex;gap:8px;padding:4px 0}
+
+.scrim{position:fixed;inset:0;background:rgba(18,10,58,.55);z-index:40}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);background:var(--bg);z-index:41;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px)}
+.drawer>header{padding:18px max(20px,env(safe-area-inset-right,0px)) 14px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:var(--surface)}
+.drawer .body{padding:18px max(20px,env(safe-area-inset-right,0px)) 26px 20px;overflow:auto;flex:1;background:var(--surface-2)}
+.drawer>footer{padding:12px max(20px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 20px;border-top:1px solid var(--line);background:var(--surface);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+fieldset{border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:0 0 14px;padding:12px 16px 16px;min-width:0}
+legend{font-family:var(--f-head);font-weight:800;padding:0 8px;color:var(--brand-deep)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;font-size:.86rem;margin-bottom:4px}
+.field label .star{color:var(--accent-ink);margin-left:3px}
+.field .inp,.field .sel,.field textarea{width:100%}
+.field textarea{min-height:78px;resize:vertical;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+.field .hint{font-size:.79rem;color:var(--muted);margin-top:3px}
+.field.bad .inp,.field.bad .sel,.field.bad textarea{border-color:var(--bad)}
+.field .err{color:var(--bad);font-size:.82rem;margin-top:3px;font-weight:700}
+.note{border-radius:16px;padding:12px 16px;font-size:.9rem;margin-bottom:14px}
+.note.warn{background:var(--warn-bg);color:var(--warn)} .note.info{background:var(--info-bg);color:var(--info)} .note.ok{background:var(--ok-bg);color:var(--ok)} .note.bad{background:var(--bad-bg);color:var(--bad)}
+.note ul{margin:4px 0 0 18px;padding:0}
+
+.ruta{margin-bottom:12px}
+.ruta>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:16px 20px}
+.ruta>summary::-webkit-details-marker{display:none}
+.ruta .t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ruta .t b{font-family:var(--f-head);font-size:1.08rem;font-weight:800;color:var(--brand-deep)}
+.ruta .prog{display:flex;gap:10px;align-items:center;min-width:170px}
+.ruta .prog .bar{flex:1}
+.score{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);background:conic-gradient(var(--brand) calc(var(--s)*1%),var(--surface-2) 0);position:relative;flex:none}
+.score::after{content:"";position:absolute;inset:5px;background:var(--surface);border-radius:50%}
+.score span{position:relative;z-index:1;font-size:.86rem}
+.ruta .inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding:16px 20px 20px;border-top:1px solid var(--line)}
+@media (max-width:760px){.ruta .inner{grid-template-columns:1fr}.ruta>summary{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--surface-2)}
+.steps li.done{opacity:.6} .steps li.done .tx{text-decoration:line-through}
+.steps input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);flex:none}
+.steps .auto{font-size:.7rem;font-weight:800;color:var(--brand-deep);background:var(--brand-soft);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.steps .why{display:block;font-size:.81rem;color:var(--muted)}
+.side h4{margin:0 0 6px;font-size:.98rem}
+.side .blk{margin-bottom:14px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{font-size:.78rem;border-radius:999px;padding:2px 10px;background:var(--surface-2);font-weight:600}
+.fchip.on{background:var(--ok-bg);color:var(--ok)} .fchip.off{background:var(--bad-bg);color:var(--bad)}
+.sim{margin:0;padding-left:18px;font-size:.9rem}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surface-2);min-width:80px}
+.sbar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list li button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%}
+.list li button:focus-visible{outline:3px solid var(--accent);border-radius:8px}
+.hb{display:grid;grid-template-columns:minmax(110px,200px) 1fr auto;gap:8px 14px;align-items:center;font-size:.92rem}
+.hb .lab{overflow:hidden;text-overflow:ellipsis}
+.hb .trk{height:12px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.hb .trk i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.hb .trk i.o{background:var(--accent)}
+svg.mchart text{fill:var(--muted);font:600 11px var(--f-body)}
+svg.mchart .b{fill:var(--brand)} svg.mchart .b.z{fill:var(--surface-2)} svg.mchart .v{fill:var(--fg);font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:700;z-index:60;max-width:92vw}
+.toast.err{background:var(--bad);color:#fff}
+.srv{position:absolute;left:-9999px}
+.qrbox{background:#fff;border-radius:16px;padding:12px;width:fit-content}
+.qrbox svg{display:block;width:180px;height:180px}
+.sumtxt{white-space:pre-wrap;background:var(--surface-2);border-radius:16px;padding:16px;font-size:.95rem;line-height:1.6}
+@media (prefers-reduced-motion:no-preference){.drawer{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bcard{transition:none}}
+@media print{.site,.tools,.btn,footer.site-f,.noprint,#layer{display:none!important}body{background:#fff}.card{box-shadow:none}main.int{padding:0}}
+
+/* ===== Capa visual 2: identidad morada de Cooprudea ===== */
+h1,h2,h3,h4{color:var(--navy);letter-spacing:-.01em}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] h4{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3,:root:not([data-theme="light"]) h4{color:var(--fg)}}
+.svg{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{border-width:1.5px;font-family:var(--f-head);font-weight:600;letter-spacing:.005em;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{box-shadow:0 6px 16px -6px rgba(91,53,213,.65)}
+.btn.cta{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 16px -6px rgba(45,212,180,.7)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn.lg{min-height:50px;padding:10px 24px;font-size:1.02rem}
+.wordmark{font-family:var(--f-head);font-style:italic;font-weight:800;font-size:1.55rem;letter-spacing:-.03em;color:#fff;line-height:1;display:inline-flex;align-items:baseline;gap:5px}
+.wordmark small{font-size:.5em;font-style:normal;font-weight:600;letter-spacing:.04em;opacity:.8}
+.wordmark.dark{color:var(--brand)}
+
+/* encabezado público: azul noche + morado como cooprudea.coop */
+.site.pubbar{background:var(--brand);border-bottom:0;color:#fff}
+.site.pubbar .wrap{min-height:64px}
+.site.pubbar .logo small{color:#fff;border-color:rgba(255,255,255,.35)}
+.site.pubbar .nav a,.site.pubbar .nav button{color:#fff}
+.site.pubbar .nav a:hover,.site.pubbar .nav button:hover{background:rgba(255,255,255,.14)}
+.site.pubbar .nav a[aria-current="page"]{background:rgba(255,255,255,.2);color:#fff}
+.site.pubbar .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+body::before{background:var(--brand)}
+
+/* hero público */
+.hero{background:var(--navy);color:#fff;padding-block:56px 64px;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7A55F2,#4B27C2 70%);right:-160px;top:-240px;z-index:-1;opacity:.95}
+.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--accent);left:-120px;bottom:-170px;z-index:-1;opacity:.9}
+.hero h1{color:#fff;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:rgba(255,255,255,.82)}
+.hero .eyebrow{color:var(--accent)}
+.hero .searchbar{border-color:transparent;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);color:var(--fg)}
+.hero .searchbar input{color:var(--fg)}
+.hstats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.hstats div{display:flex;flex-direction:column}
+.hstats b{font-family:var(--f-head);font-size:1.9rem;font-weight:700;line-height:1;color:#fff}
+.hstats span{font-size:.82rem;color:rgba(255,255,255,.7)}
+.photo::before{background:var(--accent);inset:18px -14px -14px 18px}
+.photo img{border-radius:30px 30px 30px 90px}
+.eyebrow{color:var(--accent-ink)}
+.sect h2{font-weight:700}
+
+/* categorías con icono (como "¿Qué estás buscando?") */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px}
+.cat{background:var(--surface-2);border:1.5px solid transparent;border-radius:20px;padding:16px 8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-family:var(--f-head);font-weight:600;font-size:.92rem;color:var(--brand);transition:transform .12s,border-color .12s,background .12s}
+.cat .svg{width:30px;height:30px;stroke-width:1.5}
+.cat span{font-family:var(--f-body);font-weight:500;color:var(--muted);font-size:.78rem}
+.cat:hover{transform:translateY(-2px);border-color:var(--brand)}
+.cat[aria-pressed="true"]{background:var(--brand);color:#fff}
+.cat[aria-pressed="true"] span{color:rgba(255,255,255,.8)}
+
+/* tarjetas de beneficio */
+.bcard{border-radius:24px;border:1.5px solid var(--line);padding:0;overflow:hidden;gap:0}
+.bcard .bar-top{height:6px;background:hsl(var(--h) 70% 55%)}
+.bcard .in{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bcard:hover{border-color:var(--brand);box-shadow:0 18px 36px -18px rgba(91,53,213,.45)}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:hsl(var(--h) 80% 94%);color:hsl(var(--h) 60% 38%)}
+.ico .svg{width:26px;height:26px;stroke-width:1.6}
+:root[data-theme="dark"] .ico{background:hsl(var(--h) 35% 22%);color:hsl(var(--h) 80% 80%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico{background:hsl(var(--h) 35% 22%);color:hsl(var(--h) 80% 80%)}}
+.bcard .ben b{color:var(--brand);font-weight:700}
+.bcard .sec{display:inline-block;background:var(--surface-2);border-radius:999px;padding:1px 10px;margin-top:3px}
+.bcard .acts{display:flex;gap:8px;align-items:center;margin-top:2px}
+.bcard button.more{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:8px 16px;font-family:var(--f-head);font-weight:600}
+.bcard button.more:hover{background:var(--brand);color:#fff;text-decoration:none}
+.bcard a.wa,.btn.wa{color:#0B7F4B}
+.steps3 .num{background:var(--brand);color:#fff}
+.band{background:var(--tint)}
+.cta-band{background:linear-gradient(120deg,var(--brand),#7A55F2);border-radius:30px}
+.cta-band .btn.cta{color:var(--on-accent)}
+footer.site-f{background:var(--navy)}
+
+/* ===== zona interna: menú lateral ===== */
+body.app{background:var(--tint)}
+body.app::before{display:none}
+.site.sideb{position:fixed;left:0;top:0;bottom:0;width:256px;z-index:30;background:linear-gradient(180deg,var(--navy),#2B1A78);border:0;color:#fff;display:flex;flex-direction:column;padding:20px 14px 16px;gap:6px;overflow-y:auto}
+.sideb .brand{display:flex;flex-direction:column;gap:2px;padding:4px 10px 14px;text-decoration:none}
+.sideb .brand .wordmark{font-size:1.7rem}
+.sideb .brand small{color:var(--accent);font-family:var(--f-head);font-weight:600;font-size:.8rem;letter-spacing:.04em}
+.sideb .qs{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);border-radius:14px;padding:9px 12px;cursor:pointer;font-size:.9rem;margin-bottom:8px;text-align:left}
+.sideb .qs kbd{margin-left:auto;font:600 .7rem var(--f-body);background:rgba(255,255,255,.14);border-radius:6px;padding:1px 6px}
+.sideb nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.sideb nav a{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.82);text-decoration:none;font-family:var(--f-head);font-weight:500;font-size:.98rem;padding:10px 12px;border-radius:14px}
+.sideb nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.sideb nav a[aria-current="page"]{background:#fff;color:var(--brand-deep);font-weight:600}
+.sideb nav a[aria-current="page"] .svg{color:var(--brand)}
+.sideb nav .n{margin-left:auto;background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.72rem;padding:1px 8px;font-weight:700}
+.sideb .me{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.sideb .me b{font-family:var(--f-head);font-weight:600;display:block;line-height:1.2}
+.sideb .me small{color:rgba(255,255,255,.7);display:block}
+.sideb .me .row{gap:6px}
+.sideb .me .btn{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;min-height:34px;padding:4px 12px;font-size:.84rem;box-shadow:none}
+.sideb .me .btn:hover{background:rgba(255,255,255,.22)}
+.sideb .me .muted{color:rgba(255,255,255,.65)}
+main.app-main{margin-left:256px;padding:30px 36px 90px;max-width:1360px}
+@media (max-width:980px){
+  .site.sideb{position:sticky;width:auto;bottom:auto;flex-direction:column;padding:10px 12px;gap:6px;overflow:visible}
+  .sideb .brand{flex-direction:row;align-items:baseline;gap:10px;padding:0}
+  .sideb .qs{display:none}
+  .sideb nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:none}
+  .sideb nav a{white-space:nowrap;padding:8px 12px}
+  .sideb .me{flex-direction:row;align-items:center;flex-wrap:wrap;margin-top:0;padding:8px 12px}
+  main.app-main{margin-left:0;padding:20px 16px 90px}
+}
+
+/* tablero */
+.greet{background:linear-gradient(115deg,var(--brand),#7A55F2 70%,#9B7BFF);color:#fff;border-radius:28px;padding:26px 30px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden;margin-bottom:18px;box-shadow:0 20px 40px -22px rgba(91,53,213,.8)}
+.greet::after{content:"";position:absolute;right:-50px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:var(--accent);opacity:.85}
+.greet>*{position:relative;z-index:1}
+.greet h2{color:#fff;font-size:1.9rem;font-weight:700}
+.greet p{color:rgba(255,255,255,.9);margin-top:6px;max-width:60ch}
+.greet .eyebrow{color:var(--accent);margin-bottom:4px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.qa{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;cursor:pointer;font-family:var(--f-head);font-weight:600;color:var(--navy);text-decoration:none;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.qa:hover{transform:translateY(-2px);border-color:var(--brand)}
+.qa .svg{width:22px;height:22px;color:var(--brand)}
+:root[data-theme="dark"] .qa{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qa{color:var(--fg)}}
+.tile{position:relative;cursor:pointer;border-radius:22px;transition:transform .12s,border-color .12s;text-align:left;font:inherit;color:inherit}
+.tile:hover{transform:translateY(-2px);border-color:var(--brand)}
+.tile .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-bottom:8px}
+.tile .ti .svg{width:20px;height:20px}
+.tile b{color:var(--navy)}
+:root[data-theme="dark"] .tile b{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tile b{color:var(--fg)}}
+.card{border-radius:22px}
+th{background:var(--tint)}
+.bar i,.hb .trk i{background:linear-gradient(90deg,var(--brand),#8E6BFF)}
+.bar.warn i{background:var(--accent)}
+.score{background:conic-gradient(var(--brand) calc(var(--s)*1%),var(--surface-2) 0)}
+.nav a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-deep)}
+
+/* etapas (kanban) */
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 16px;font-family:var(--f-head);font-weight:600;cursor:pointer;color:var(--muted);display:flex;gap:6px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.kcol{background:var(--surface-2);border-radius:22px;padding:12px;min-height:160px;border:2px dashed transparent}
+.kcol.over{border-color:var(--brand);background:var(--brand-soft)}
+.kcol h4{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;font-size:.95rem}
+.kcol h4 .c{background:var(--surface);border-radius:999px;font-size:.78rem;padding:1px 9px;font-family:var(--f-body);font-weight:700;color:var(--muted)}
+.kc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;box-shadow:0 1px 2px rgba(40,20,110,.05)}
+.kc:hover{border-color:var(--brand)}
+.kc[draggable="true"]{cursor:grab}
+.kc b{font-family:var(--f-head);font-weight:600;display:block;line-height:1.25}
+.kc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:.78rem;color:var(--muted)}
+
+@media (max-width:640px){.quick{display:grid;grid-template-columns:1fr 1fr}.qa{padding:10px 12px;font-size:.88rem}.greet{padding:22px}.greet h2{font-size:1.6rem}}
+@media (max-width:640px){.site.pubbar .nav{display:none}.site.pubbar .end{margin-left:auto}}
+/* notas de seguimiento */
+.notas li{background:var(--surface-2);border-radius:14px;padding:10px 12px;margin-bottom:8px;list-style:none}
+.notas ul{margin:0;padding:0}
+.notas small{color:var(--muted);display:block;margin-bottom:2px}
+
+/* buscador rápido */
+.pal{position:fixed;inset:0;background:rgba(18,10,58,.55);z-index:70;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 0}
+.pal .box{background:var(--surface);border-radius:24px;width:min(600px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 22px;font-size:1.1rem;outline:0;background:transparent}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pal li button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;cursor:pointer}
+.pal li button:hover,.pal li button.on{background:var(--brand-soft)}
+.pal li .k{margin-left:auto;font-size:.76rem;color:var(--muted)}
+/* acceso */
+.login-wrap{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:30px 16px;background:linear-gradient(160deg,var(--navy),#4B27C2)}
+.login-card{background:var(--surface);border-radius:30px;padding:34px;width:min(460px,100%);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.login-card .wordmark{margin-bottom:14px}
+
+</style>
+
+<header class="site" id="site"></header>
+<main id="view"></main>
+<footer class="site-f" id="foot"></footer>
+<div id="layer"></div>
+
+<script src="config.js"></script><script src="lib/supabase.js"></script><script src="lib/xlsx.full.min.js"></script><script src="lib/qrcode.js"></script><script src="cloud.js"></script>
+<script>
+"use strict";
+const SEED = {"convenios": [{"id": "CV-001", "aliado": "Cooperativa Colanta", "sector": "Comercio y consumo", "tipo": "Convenio", "estado": "Activo", "descripcion": "Descuentos del 3% al 10% en categorías y establecimientos seleccionados; Mercolantas y Pidecolanta.", "requisitos": "Asociados registrados mayores de 18 años; presentar cédula; no acumulable.", "contacto": "Angie Johanna Castro Garzón", "telefono": "3114883272", "correo": "medpraccyna@colanta.com.co", "inicio": "2026-11-25", "vencimiento": null, "pendiente": "Validar vigencia contractual y actualizar base de beneficiarios.", "fuente": "Informe JD diciembre 2026; Texto pegado(8).txt; correo Colanta"}, {"id": "CV-002", "aliado": "Recanto Colanta", "sector": "Gastronomía", "tipo": "Beneficio asociado", "estado": "Activo", "descripcion": "Beneficio en espacios de recreación y gastronomía Recanto, bajo el convenio Colanta.", "requisitos": "Condiciones específicas por confirmar con el aliado.", "contacto": "Angie Johanna Castro Garzón", "telefono": "3114883272", "correo": "medpraccyna@colanta.com.co", "inicio": null, "vencimiento": null, "pendiente": "Dependiente de CV-001; confirmar descuento específico.", "fuente": "Correo Colanta; informe JD diciembre 2026"}, {"id": "CV-003", "aliado": "Campro (Colanta)", "sector": "Comercio y consumo", "tipo": "Beneficio asociado", "estado": "Activo", "descripcion": "Beneficios en la línea de marroquinería Campro de Colanta.", "requisitos": "Sujeto a categorías y puntos autorizados.", "contacto": "Angie Johanna Castro Garzón", "telefono": "3114883272", "correo": "medpraccyna@colanta.com.co", "inicio": null, "vencimiento": null, "pendiente": "Dependiente de CV-001; confirmar descuento específico.", "fuente": "Correo Colanta"}, {"id": "CV-004", "aliado": "Pisende S.A.S.", "sector": "Hogar y construcción", "tipo": "Convenio", "estado": "En formalización", "descripcion": "Propuesta de hasta 15% en referencias seleccionadas de revestimientos, baños, griferías, pegantes, pinturas, spa y mobiliario.", "requisitos": "Asociado activo; no aplica obra gris ni ferretería; no acumulable.", "contacto": "María Camila Velásquez Torres", "telefono": "3189823872", "correo": "auxiliarcomercial@pisende.co", "inicio": null, "vencimiento": null, "pendiente": "Confirmar firma, activación y fechas; plazo propuesto de un año.", "fuente": "CONVENIO COMERCIAL PISENDE - COOPRUDEA(1)(1).docx; versión previa (1).docx; informe JD 11/12"}, {"id": "CV-005", "aliado": "Escuela de Idiomas UdeA", "sector": "Educación", "tipo": "Convenio", "estado": "Activo", "descripcion": "Descuento del 10% en inscripción según convenio y Otrosí No. 1.", "requisitos": "Acreditar vínculo; cobertura de familiares conforme al otrosí.", "contacto": "Jaime Alonso Usma Wilches", "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar contacto operativo, vigencia y alcance exacto del otrosí.", "fuente": "Gestión previa; CONVC_22360002-024-2026"}, {"id": "CV-006", "aliado": "Smart Academia de Idiomas", "sector": "Educación", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Gestión de beneficios educativos para formación en idiomas.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Solicitar convenio, beneficios, estado y contacto.", "fuente": "Informe de validación de prácticas"}, {"id": "CV-007", "aliado": "TravelPlus", "sector": "Turismo", "tipo": "Convenio", "estado": "Activo", "descripcion": "Servicios de viajes y turismo para asociados.", "requisitos": "Consultar ofertas y condiciones comerciales vigentes.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Validar contacto, tarifas y condiciones de retorno.", "fuente": "Gestión previa; presentación SARLAFT 10/12"}, {"id": "CV-008", "aliado": "TurismoCotra", "sector": "Turismo", "tipo": "Convenio", "estado": "Activo", "descripcion": "Servicios y alternativas de turismo para asociados.", "requisitos": "Consultar condiciones del aliado.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar contacto, beneficio y vigencia.", "fuente": "Gestión previa; presentación SARLAFT 10/12"}, {"id": "CV-009", "aliado": "Decameron", "sector": "Turismo", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Alojamiento y planes turísticos; beneficio específico por verificar.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Verificar contrato y contacto comercial.", "fuente": "Gestión previa"}, {"id": "CV-010", "aliado": "Il Forno", "sector": "Gastronomía", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Beneficio gastronómico en restaurantes; condiciones por confirmar.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Validar si está firmado y activo.", "fuente": "Gestión previa"}, {"id": "CV-011", "aliado": "ZEISS", "sector": "Salud y bienestar", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Servicios ópticos y productos de salud visual; descuento por confirmar.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Identificar contraparte jurídica y contacto comercial.", "fuente": "Gestión previa"}, {"id": "CV-012", "aliado": "Santa Lucía", "sector": "Protección exequial", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Servicios funerarios y de protección exequial; condiciones por verificar.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar razón social, contacto y condiciones.", "fuente": "Gestión previa"}, {"id": "CV-013", "aliado": "Los Olivos", "sector": "Protección exequial", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Servicios de previsión y asistencia exequial.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar plan, convenio y vigencia.", "fuente": "Gestión previa"}, {"id": "CV-014", "aliado": "Toyota", "sector": "Vehículos", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Beneficio comercial automotor; oferta y concesionario por confirmar.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Identificar concesionario, contacto y descuento.", "fuente": "Gestión previa"}, {"id": "CV-015", "aliado": "Fanalca / Honda", "sector": "Vehículos", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Gestión de alternativa comercial para vehículos Honda.", "requisitos": "Pendiente confirmar condiciones.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Verificar formalización y beneficio.", "fuente": "Informe de validación de prácticas"}, {"id": "CV-016", "aliado": "Automotora", "sector": "Vehículos", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Propuesta referenciada: 3% en VW, SEAT, Peugeot y Opel; 4% en CUPRA, sujeto a validación.", "requisitos": "Confirmar marcas, referencias y condiciones aplicables.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Validar propuesta, firma y porcentajes antes de divulgar.", "fuente": "Gestión previa; informe de prácticas"}, {"id": "CV-017", "aliado": "DINISSAN", "sector": "Vehículos", "tipo": "Convenio", "estado": "Por validar", "descripcion": "Beneficio automotor; se ha gestionado certificado de asociado.", "requisitos": "Confirmar condiciones del convenio.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Verificar convenio, vigencia y contacto.", "fuente": "Gestión previa de certificado"}, {"id": "CV-018", "aliado": "Vamos Seguros", "sector": "Seguros", "tipo": "Agencia intermediaria", "estado": "Activo", "descripcion": "Intermediación, cotizaciones, expedición, renovaciones, acompañamiento y gestión de novedades.", "requisitos": "Solicitudes canalizadas por el área de Convenios.", "contacto": "Andrea Valencia", "telefono": null, "correo": "andrea.valencia@vamosseguros.com.co", "inicio": null, "vencimiento": null, "pendiente": "Solicitar copia del contrato y directorio actualizado.", "fuente": "Correspondencia de seguros y gestión previa"}, {"id": "CV-019", "aliado": "Aseguradora Solidaria", "sector": "Seguros", "tipo": "Producto colectivo", "estado": "Activo", "descripcion": "Póliza colectiva de vehículos; cotización y gestión a través de Vamos Seguros.", "requisitos": "Condiciones según vehículo, cotización y póliza.", "contacto": "Andrea Valencia (Vamos Seguros)", "telefono": null, "correo": "andrea.valencia@vamosseguros.com.co", "inicio": null, "vencimiento": null, "pendiente": "Confirmar contactos directos y condiciones del colectivo.", "fuente": "Gestión operativa de pólizas"}, {"id": "CV-020", "aliado": "Allianz Seguros", "sector": "Seguros", "tipo": "Producto colectivo", "estado": "Activo", "descripcion": "Póliza colectiva de vehículos; alternativa para eléctricos e híbridos según gestión actual.", "requisitos": "Sujeto a cotización y aceptación de la aseguradora.", "contacto": "Vamos Seguros", "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar interlocutor específico y vigencia del acuerdo.", "fuente": "Gestión operativa de pólizas"}, {"id": "CV-021", "aliado": "SURA", "sector": "Seguros", "tipo": "Producto colectivo", "estado": "Activo", "descripcion": "Pólizas colectivas de salud Clásica, Global y Evoluciona; renovación y soporte vía agencia.", "requisitos": "Condiciones de cada plan y póliza.", "contacto": "Vamos Seguros", "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Registrar vigencias de cada plan y contrato marco.", "fuente": "Gestión renovación salud 2026–2027"}, {"id": "CV-022", "aliado": "Coomeva Medicina Prepagada", "sector": "Salud y bienestar", "tipo": "Producto colectivo", "estado": "Activo", "descripcion": "Programa Oro Plus de medicina prepagada; colectivo alternativo de salud.", "requisitos": "Sujeto a condiciones de ingreso y plan.", "contacto": "John Cardona Villa (Vamos Seguros)", "telefono": null, "correo": "john.cardona@vamosseguros.com.co", "inicio": "2026-11-01", "vencimiento": "2027-05-31", "pendiente": "Confirmar condiciones y renovación desde junio de 2027.", "fuente": "Correo afiliación Coomeva 01/12/2026"}, {"id": "CV-023", "aliado": "EMI", "sector": "Salud y bienestar", "tipo": "Convenio", "estado": "Activo", "descripcion": "Asistencia médica y atención de urgencias según afiliación.", "requisitos": "Cobertura y condiciones del servicio por validar.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar ejecutivo, plan y vigencia.", "fuente": "Presentación SARLAFT 10/12; gestión previa"}, {"id": "CV-024", "aliado": "CEM", "sector": "Salud y bienestar", "tipo": "Convenio", "estado": "Activo", "descripcion": "Servicio de atención y asistencia médica; condiciones del plan por confirmar.", "requisitos": "Consultar cobertura y afiliación.", "contacto": null, "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar razón social, contacto y condiciones.", "fuente": "Presentación SARLAFT 10/12; gestión previa"}, {"id": "CV-025", "aliado": "HDI", "sector": "Seguros", "tipo": "Producto de seguros", "estado": "Por validar", "descripcion": "Alternativas de seguros a través de la agencia; sin confirmación de convenio colectivo.", "requisitos": "Sujeto a cotización.", "contacto": "Vamos Seguros", "telefono": null, "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Confirmar relación y productos disponibles.", "fuente": "Gestión previa"}, {"id": "CV-026", "aliado": "Cabaña La Provincia", "sector": "Recreación", "tipo": "Beneficio propio", "estado": "Activo", "descripcion": "Alojamiento recreativo en Santa Fe de Antioquia. Tarifas 2027: baja $300.000; media $400.000; alta $550.000.", "requisitos": "Reserva con anticipo del 50%; capacidad 8 adultos y 2 niños menores de 5 años.", "contacto": "Administración La Provincia", "telefono": "3128423662", "correo": null, "inicio": null, "vencimiento": null, "pendiente": "Servicio propio, no convenio externo. Portería: 3225238463.", "fuente": "Gestión previa; correo de reserva 14/12; tarifas JD 24/11"}], "contactos": [{"convenioId": "CV-001", "nombre": "Angie Johanna Castro Garzón", "cargo": "Auxiliar Canales y Negocios Alternativos", "telefono": "3114883272", "correo": "medpraccyna@colanta.com.co", "tipo": "Comercial / activación", "fuente": "Correo Colanta; Texto pegado(8).txt"}, {"convenioId": "CV-001", "nombre": "Marcela Munera D.", "cargo": "Líder Venta Empresarial", "telefono": null, "correo": "empresarialant@colanta.com.co", "tipo": "Comercial", "fuente": "Correo Colanta; Texto pegado.txt"}, {"convenioId": "CV-001", "nombre": "Julian A. Estrada S.", "cargo": "Vendedor Negocios Alternativos", "telefono": null, "correo": "julianes@colanta.com.co", "tipo": "Comercial", "fuente": "Correo Colanta; Texto pegado.txt"}, {"convenioId": "CV-004", "nombre": "María Camila Velásquez Torres", "cargo": "Auxiliar Comercial", "telefono": "3189823872", "correo": "auxiliarcomercial@pisende.co", "tipo": "Comercial", "fuente": "Convenio comercial Pisende (borrador actualizado)"}, {"convenioId": "CV-004", "nombre": "Oneira María Salazar Arango", "cargo": "Representante legal", "telefono": "6044441200", "correo": "oneira.salazar@pisende.co", "tipo": "Contractual", "fuente": "Convenio comercial Pisende (borrador actualizado)"}, {"convenioId": "CV-005", "nombre": "Jaime Alonso Usma Wilches", "cargo": "Director Escuela de Idiomas", "telefono": null, "correo": null, "tipo": "Contractual", "fuente": "Otrosí No. 1; gestión previa"}, {"convenioId": "CV-018", "nombre": "Nelson Zuleta", "cargo": "Gerente general", "telefono": null, "correo": null, "tipo": "Escalamiento", "fuente": "Gestión previa"}, {"convenioId": "CV-018", "nombre": "Lorena Bernal", "cargo": "Directora técnica comercial", "telefono": null, "correo": null, "tipo": "Escalamiento", "fuente": "Gestión previa"}, {"convenioId": "CV-018", "nombre": "Andrea Valencia", "cargo": "Analista", "telefono": null, "correo": "andrea.valencia@vamosseguros.com.co", "tipo": "Operativo", "fuente": "Correspondencia de pólizas"}, {"convenioId": "CV-018", "nombre": "Katherine Chalarca", "cargo": "Contacto de agencia", "telefono": null, "correo": "katherine.chalarca@vamosseguros.com.co", "tipo": "Operativo", "fuente": "Correspondencia de pólizas"}, {"convenioId": "CV-018", "nombre": "Michel Fonseca Hurtado", "cargo": "Contacto de agencia", "telefono": null, "correo": "michel.fonseca@vamosseguros.com.co", "tipo": "Operativo", "fuente": "Correspondencia de pólizas"}, {"convenioId": "CV-018", "nombre": "Francisco Paternina", "cargo": "Contacto de agencia", "telefono": null, "correo": null, "tipo": "Operativo", "fuente": "Gestión previa"}, {"convenioId": "CV-018", "nombre": "Yury", "cargo": "Contacto para retornos y facturación", "telefono": null, "correo": null, "tipo": "Financiero", "fuente": "Gestión previa"}, {"convenioId": "CV-018", "nombre": "John Cardona Villa", "cargo": "Contacto de agencia", "telefono": null, "correo": "john.cardona@vamosseguros.com.co", "tipo": "Operativo / Coomeva", "fuente": "Correo afiliación Coomeva 01/12/2026"}, {"convenioId": "CV-026", "nombre": "Administración del condominio", "cargo": "Administración", "telefono": "3128423662", "correo": null, "tipo": "Operativo", "fuente": "Correo de reserva 14/12"}, {"convenioId": "CV-026", "nombre": "Portería", "cargo": "Control de ingreso", "telefono": "3225238463", "correo": null, "tipo": "Operativo", "fuente": "Correo de reserva 14/12"}]};
+const LOGO_SRC = 'img/logo.png';
+const HERO_SRC = 'img/comunidad.jpg';
+const LS = 'cooprudea-convenios-v1';
+const CLOUD = window.COOP_CLOUD || null;              // modo nube (usuarios y base de datos). Sin configurar, la app funciona en modo local.
+const cloudOn = () => !!(CLOUD && CLOUD.configured);
+let ME = cloudOn() ? null : {rol:'admin',nombre:'Modo local',local:true};
+const canEdit = () => !!ME && (ME.rol==='admin'||ME.rol==='gestor');
+const isAdmin = () => !!ME && ME.rol==='admin';
+let PUBROWS = null;
+const uid = () => (window.crypto&&crypto.randomUUID)?crypto.randomUUID():('u'+Date.now()+Math.random().toString(16).slice(2));
+// Datos de contacto del área que usan la ficha y el sitio público. Cambiarlos aquí si cambian.
+const CFG = { correo:'convenios@cooprudea.com', whatsapp:'300 642 6090', sede:'Universidad de Antioquia, Bloque 22, oficina 213, Medellín' };
+const ESTADOS = ['Activo','En formalización','Por validar','Prospecto','Vencido','Inactivo'];
+const SECTORES_IDEA = ['Tecnología y electrónica','Deporte y bienestar','Cultura y entretenimiento','Alimentación y mercado','Servicios financieros','Moda y vestuario','Salud y bienestar','Educación','Turismo','Hogar y construcción'];
+const TIPOS_CONTACTO = ['Comercial','Contractual','Operativo','Escalamiento','Financiero','Otro'];
+const CORE = [
+ {key:'id',label:'ID',type:'text',group:'Identificación',required:true,lock:true,visible:true,core:true,hint:'Se asigna solo (CV-001, CV-002…).'},
+ {key:'aliado',label:'Aliado / beneficio',type:'text',group:'Identificación',required:true,lock:true,visible:true,core:true},
+ {key:'sector',label:'Sector',type:'list',group:'Identificación',required:true,visible:true,core:true,hint:'Elige uno existente o escribe uno nuevo.'},
+ {key:'tipo',label:'Tipo de relación',type:'list',group:'Identificación',required:true,visible:true,core:true,hint:'Convenio, beneficio asociado, producto colectivo…'},
+ {key:'estado',label:'Estado operativo',type:'select',group:'Identificación',required:true,visible:true,options:ESTADOS,lock:true,core:true},
+ {key:'descripcion',label:'Descripción y beneficio',type:'longtext',group:'Beneficio para el asociado',required:true,visible:true,core:true,hint:'Incluye el porcentaje de descuento si lo hay.'},
+ {key:'requisitos',label:'Requisitos / condiciones',type:'longtext',group:'Beneficio para el asociado',required:false,visible:true,core:true},
+ {key:'contacto',label:'Contacto principal',type:'text',group:'Contacto principal',required:false,visible:true,core:true},
+ {key:'telefono',label:'Teléfono',type:'phone',group:'Contacto principal',required:false,visible:true,core:true},
+ {key:'correo',label:'Correo',type:'email',group:'Contacto principal',required:false,visible:true,core:true},
+ {key:'inicio',label:'Inicio / activación',type:'date',group:'Vigencia',required:false,visible:true,core:true},
+ {key:'vencimiento',label:'Vencimiento',type:'date',group:'Vigencia',required:false,visible:true,core:true},
+ {key:'resumen',label:'Beneficio en una línea',type:'text',group:'Lo que ven los asociados',required:false,visible:false,core:true,hint:'Frase corta para la tarjeta del sitio. Ej.: Hasta 15% en pinturas y revestimientos. Si queda vacía se usa la descripción.'},
+ {key:'verPublico',label:'Mostrar a los asociados',type:'select',group:'Lo que ven los asociados',required:false,visible:false,options:['Sí','No'],core:true,hint:'Por defecto se muestra si el convenio está Activo y vigente. Elige No para ocultarlo (por ejemplo, una agencia intermediaria).'},
+ {key:'pendiente',label:'Pendiente / observación',type:'longtext',group:'Seguimiento',required:false,visible:true,core:true},
+ {key:'fuente',label:'Fuente / soporte',type:'text',group:'Seguimiento',required:true,visible:true,core:true,hint:'Documento, correo o reunión que respalda el dato.'}
+];
+const SUGERIDAS = [
+ {key:'descuento',label:'Descuento máximo (%)',type:'number',hint:'Si lo llenas, el indicador de utilidad usa este valor.'},
+ {key:'responsable',label:'Responsable interno',type:'text'},
+ {key:'ultimaRev',label:'Última revisión',type:'date'},
+ {key:'prioridad',label:'Prioridad',type:'select',options:['Alta','Media','Baja']},
+ {key:'publico',label:'Público beneficiado',type:'select',options:['Asociados','Asociados y familiares','Comunidad UdeA']},
+ {key:'canal',label:'Canal de difusión',type:'text'},
+ {key:'renovAuto',label:'Renovación automática',type:'bool'},
+ {key:'contratoUrl',label:'Enlace al contrato',type:'url'},
+ {key:'retorno',label:'Retorno o comisión para Cooprudea',type:'text'},
+ {key:'usos',label:'Usos reportados',type:'number'}
+];
+const TYPES = {text:'Texto corto',longtext:'Texto largo',list:'Lista que crece',select:'Lista cerrada',date:'Fecha',number:'Número',phone:'Teléfono',email:'Correo',url:'Enlace',bool:'Sí / No'};
+
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty=v=>v==null||String(v).trim()==='';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,' ').trim().split(' ').map((w,i)=>i?w[0].toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase()).join('');
+const pillClass=e=>'p-'+String(e).replace(/\s/g,'');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const daysTo=iso=>iso?Math.round((new Date(iso+'T00:00:00')-today())/864e5):null;
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${+d} ${MESES[+m-1]} ${y}`};
+const plural=(n,a,b)=>n===1?a:b;
+const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h};
+const initials=s=>String(s).replace(/\(.*?\)/g,'').split(/[\s\/]+/).filter(w=>w.length>1||/\d/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'C';
+const inViewer=!!window.claude;
+const localISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+const IC={
+ home:'M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+ tablero:'M4 4h7v9H4z M13 4h7v5h-7z M13 11h7v9h-7z M4 15h7v5H4z',
+ conv:'M3 8h18v12H3z M8 8V5h8v3 M3 13h18',
+ ruta:'M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 18h6a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6',
+ users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',
+ chart:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
+ cols:'M3 4h18v16H3z M9 4v16 M15 4v16',
+ shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+ down:'M12 3v12 M7 10l5 5 5-5 M4 21h16',
+ plus:'M12 5v14M5 12h14',
+ search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
+ check:'M5 12l5 5L20 7',
+ alert:'M12 3 2 20h20z M12 10v5 M12 18v.5',
+ clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+ chat:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+ globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
+ car:'M5 17h14 M3 13l2-6h14l2 6v4h-3 M3 13v4h3 M7.5 14h.01 M16.5 14h.01',
+ cap:'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',
+ heart:'M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z',
+ food:'M5 3v8a2 2 0 0 0 2 2v8 M9 3v8 M7 3v8 M17 21V3c-3 1-4 4-4 8h4',
+ sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M12 1v2 M12 21v2 M4.2 4.2l1.4 1.4 M18.4 18.4l1.4 1.4 M1 12h2 M21 12h2 M4.2 19.8l1.4-1.4 M18.4 5.6l1.4-1.4',
+ pin:'M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+ bag:'M5 8h14l-1 13H6z M9 8a3 3 0 0 1 6 0',
+ leaf:'M5 21c0-9 5-15 15-16 0 10-6 15-14 15 M5 21c2-4 5-7 9-9',
+ star:'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z',
+ share:'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7 M16 6l-4-4-4 4 M12 2v13',
+ phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+ grid:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+ list:'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
+ note:'M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3'
+};
+const ic=(n,extra)=>`<svg class="svg" viewBox="0 0 24 24" aria-hidden="true" ${extra||''}><path d="${IC[n]||IC.star}"/></svg>`;
+const catIcon=sec=>{const t=String(sec||'').toLowerCase();
+  return /segur/.test(t)?'shield':/veh|auto|moto/.test(t)?'car':/educ|idioma|acad/.test(t)?'cap':/salud|bienestar|odont|optic/.test(t)?'heart':/gastro|aliment|rest/.test(t)?'food':/recre|deport|cultur/.test(t)?'sun':/tur|hotel|viaje/.test(t)?'pin':/hogar|constr|vivienda/.test(t)?'home':/exeq|protec/.test(t)?'leaf':/comerc|consum|moda|tecno/.test(t)?'bag':'star'};
+const firstName=()=>{const n=(ME&&ME.nombre)||'';return (!n||ME.local||/cooprudea|administraci/i.test(n))?'equipo':n.split(/\s+/)[0]};
+
+function toast(msg,kind){$$('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast'+(kind==='err'?' err':'');t.textContent=msg;t.setAttribute('role','status');document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast('Copiado al portapapeles');}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado al portapapeles')}catch(_){toast('No se pudo copiar','err')}ta.remove()}}
+async function saveFile(name,blob){
+  try{const dl=window.claude&&await window.claude.use('downloads'); if(dl){await dl.save({filename:name,data:blob});return}}catch(e){if(e&&e.code==='declined')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+const csvQ=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csvFrom=(hdr,rows)=>'﻿'+[hdr.map(csvQ).join(',')].concat(rows.map(r=>r.map(csvQ).join(','))).join('\r\n');
+
+/* ---------- datos ---------- */
+let storageOK=true;
+function fresh(){return {v:2,cols:clone(CORE),convenios:clone(SEED.convenios),contactos:clone(SEED.contactos),rutas:{},listas:{},meta:{created:new Date().toISOString()}}}
+function blank(){return {v:2,cols:clone(CORE),convenios:[],contactos:[],rutas:{},listas:{},meta:{}}}
+function normalize(s){
+  s.cols=(s.cols&&s.cols.length)?s.cols:clone(CORE);
+  CORE.forEach((c,i)=>{const ex=s.cols.find(x=>x.key===c.key);if(!ex)s.cols.splice(Math.min(i,s.cols.length),0,clone(c));else if(c.core)ex.core=true});
+  s.convenios=(s.convenios||[]).filter(c=>c.id!=='ID');s.rutas=s.rutas||{};s.listas=s.listas||{};s.contactos=(s.contactos||[]).filter(x=>x.convenioId!=='ID'&&x.convenioId!=='ID convenio');s.meta=s.meta||{};
+  return s;
+}
+function load(){
+  let s=null;
+  try{const r=localStorage.getItem(LS);if(r)s=JSON.parse(r)}catch(e){storageOK=false}
+  if(!s||!s.convenios)s=fresh();
+  return normalize(s);
+}
+let S=cloudOn()?blank():load();
+function save(){
+  S.meta.updated=new Date().toISOString();
+  if(cloudOn()){if(CLOUD.active)CLOUD.queue();return}
+  try{localStorage.setItem(LS,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}
+}
+const col=k=>S.cols.find(c=>c.key===k);
+const visCols=()=>S.cols.filter(c=>c.visible);
+const reqCols=()=>S.cols.filter(c=>c.required);
+const missing=c=>reqCols().filter(k=>empty(c[k.key]));
+function completeness(c){const v=visCols();return v.length?Math.round(v.filter(k=>!empty(c[k.key])).length/v.length*100):100}
+function opts(key){
+  const set=new Set(S.listas[key]||[]);
+  S.convenios.forEach(c=>{if(!empty(c[key]))set.add(c[key])});
+  if(key==='sector')SECTORES_IDEA.forEach(x=>set.add(x));
+  return [...set].sort((a,b)=>a.localeCompare(b,'es'));
+}
+function nextId(){const n=S.convenios.map(c=>+(/(\d+)$/.exec(c.id||'')||[0,0])[1]);return 'CV-'+String(Math.max(0,...n)+1).padStart(3,'0')}
+const byId=id=>S.convenios.find(c=>c.id===id);
+const expired=c=>c.estado==='Activo'&&c.vencimiento&&daysTo(c.vencimiento)<0;
+const estadoShown=c=>expired(c)?'Vencido':c.estado;
+function contactosDe(id){return S.contactos.filter(x=>x.convenioId===id)}
+const isPublic=c=>c.estado==='Activo'&&!expired(c)&&c.verPublico!=='No'&&!empty(c.descripcion);
+function benefitLine(c){
+  if(!empty(c.resumen))return c.resumen;
+  const t=String(c.descripcion||'').trim();const first=t.split(/(?<=[.;])\s/)[0]||t;
+  return first.length>130?first.slice(0,127).replace(/\s+\S*$/,'')+'…':first;
+}
+const boldPct=html=>html.replace(/(\d{1,2}(?:[.,]\d+)?\s?%(?:\s?(?:al|a|-)\s?\d{1,2}(?:[.,]\d+)?\s?%)?)/g,'<b>$1</b>');
+
+/* ---------- motor de hojas de ruta ---------- */
+function discount(c){
+  const k=col('descuento');
+  if(k&&!empty(c.descuento)&&!isNaN(+c.descuento))return +c.descuento;
+  const m=[...String(c.descripcion||'').matchAll(/(\d{1,2}(?:[.,]\d+)?)\s*%/g)].map(x=>+x[1].replace(',','.'));
+  return m.length?Math.max(...m):null;
+}
+function similares(c){
+  const out=[];const a=slug(c.aliado||'');
+  S.convenios.forEach(o=>{
+    if(o.id===c.id)return;
+    const dup=a&&(slug(o.aliado||'')===a);const same=!empty(c.sector)&&o.sector===c.sector;
+    if(dup||same)out.push({o,dup});
+  });
+  return out.sort((x,y)=>(y.dup-x.dup)||(['Activo','En formalización'].indexOf(x.o.estado)<0)-(['Activo','En formalización'].indexOf(y.o.estado)<0));
+}
+function activosEnSector(sec,excl){return S.convenios.filter(o=>o.sector===sec&&o.estado==='Activo'&&o.id!==excl).length}
+function utilidad(c){
+  const f=[];let sc=0;const d=discount(c);
+  if(d!=null){sc+=25;f.push({ok:1,t:`Descuento identificado: hasta ${d}%`})}
+  else if(!empty(c.descripcion)&&!/confirmar|verificar|validar/i.test(c.descripcion)){sc+=10;f.push({ok:1,t:'Beneficio descrito, sin porcentaje'})}
+  else f.push({ok:0,t:'Beneficio aún sin definir'});
+  const est={Activo:25,'En formalización':12,'Por validar':4,Prospecto:2}[c.estado]||0;
+  sc+=est;f.push({ok:c.estado==='Activo'?1:0,t:c.estado==='Activo'?'Operativo hoy':'Aún no operativo para asociados'});
+  const comp=completeness(c);sc+=Math.round(comp*.2);f.push({ok:comp>=70?1:0,t:`Información completa al ${comp}%`});
+  if(c.vencimiento&&daysTo(c.vencimiento)>=0){sc+=15;f.push({ok:1,t:`Vigencia registrada (${fmtDate(c.vencimiento)})`})}
+  else if(c.vencimiento){f.push({ok:0,t:'Vigencia vencida'})}
+  else f.push({ok:0,t:'Sin fecha de vencimiento'});
+  const n=empty(c.sector)?0:activosEnSector(c.sector,c.id);
+  sc+=n<=1?15:n<=3?8:3;
+  f.push({ok:n<=3?1:0,t:n===0?'Sector sin otros convenios activos':`Sector con ${n} ${plural(n,'convenio activo más','convenios activos más')}`});
+  return {score:Math.min(100,sc),factors:f};
+}
+function ruta(c){
+  const st=[];const M=(key,text,why)=>st.push({key,text,why,auto:false,done:!!(S.rutas[c.id]||{})[key]});
+  const A=(key,text,why,done)=>st.push({key,text,why,auto:true,done});
+  const miss=missing(c);
+  A('datos',miss.length?`Completar campos obligatorios: ${miss.map(m=>m.label).join(', ')}`:'Campos obligatorios completos','Sin estos datos el registro no es confiable.',!miss.length);
+  const tieneCont=!empty(c.contacto)||!empty(c.correo)||!empty(c.telefono)||contactosDe(c.id).length>0;
+  const e=c.estado;let name='Ruta de seguimiento';
+  if(e==='Prospecto'){name='Ruta de prospección';
+    M('p1','Investigar al aliado: qué ofrece, a quién atiende y si ya trabaja con otras cooperativas','Evita llegar sin propuesta.');
+    M('p2','Definir el beneficio que se le propondría a los asociados (porcentaje, productos, límites)','Una propuesta concreta se negocia más rápido.');
+    A('contacto','Registrar un contacto comercial del aliado','Sin contacto no hay negociación.',tieneCont);
+    M('p3','Enviar la propuesta y registrar la respuesta en Pendiente / observación');
+    M('p4','Si acepta, cambiar el estado a En formalización');
+  }else if(e==='Por validar'){name='Ruta de validación';
+    A('contacto','Registrar un contacto del aliado','Es lo primero para confirmar el convenio.',tieneCont);
+    M('v1','Escribir o llamar al aliado para confirmar si el convenio existe y está firmado');
+    M('v2','Pedir la copia del convenio u otrosí y anotarla en Fuente / soporte','El soporte es lo que permite divulgarlo sin riesgo.');
+    M('v3','Confirmar porcentaje de descuento y condiciones de uso');
+    A('fechas','Registrar fecha de inicio y de vencimiento','Con fechas se activan las alertas de renovación.',!empty(c.inicio)&&!empty(c.vencimiento));
+    M('v4','Cambiar el estado a Activo, o a Inactivo si no procede','Mientras esté por validar no se debe anunciar a los asociados.');
+  }else if(e==='En formalización'){name='Ruta de formalización';
+    A('contacto','Registrar un contacto contractual','Quien firma por el aliado.',tieneCont);
+    M('f1','Confirmar con el aliado y con gerencia quién firma y en qué fecha');
+    M('f2','Recibir el convenio firmado y archivarlo; anotarlo en Fuente / soporte');
+    A('fechas','Registrar fecha de inicio y de vencimiento','',!empty(c.inicio)&&!empty(c.vencimiento));
+    M('f3','Cambiar el estado a Activo y solo entonces comunicarlo a los asociados','No divulgar como activo antes de confirmar firma y activación.');
+  }else if(e==='Vencido'||expired(c)){name='Ruta de renovación';
+    M('r1','Contactar al aliado para renovar o renegociar','El convenio ya pasó su fecha de vencimiento.');
+    M('r2','Si renueva: actualizar fechas y volver a Activo');
+    M('r3','Si no renueva: pasar a Inactivo y retirar de la difusión');
+  }else if(e==='Inactivo'){name='Ruta de cierre';
+    M('i1','Retirar el beneficio de la web, redes y listados para asociados');
+    M('i2','Dejar anotado el motivo en Pendiente / observación');
+  }else{name='Ruta de convenio activo';
+    A('contacto','Tener un contacto del aliado registrado','Para resolver dudas de asociados.',tieneCont);
+    A('venc','Registrar la fecha de vencimiento','Sin fecha no se puede avisar la renovación.',!empty(c.vencimiento));
+    if(c.vencimiento){const d=daysTo(c.vencimiento);if(d<=90)A('renov',`Renovar: vence en ${d} ${plural(d,'día','días')} (${fmtDate(c.vencimiento)})`,'Empieza la conversación con tiempo.',false)}
+    M('a1','Preparar la ficha del beneficio para asociados (descuento, requisitos, cómo usarlo)','Botón “Copiar ficha” en esta tarjeta.');
+    M('a2','Publicar la ficha en los canales: página de convenios, WhatsApp, correo');
+    M('a3','Pedir al aliado un reporte de uso o retornos','Permite saber qué convenios generan valor.');
+    M('a4','Programar la revisión semestral con el aliado');
+  }
+  if(!empty(c.pendiente))M('pend','Resolver: '+c.pendiente,'Tomado de Pendiente / observación.');
+  const pend=st.filter(s=>!s.done);
+  let urg=pend.length;
+  if(e==='Vencido'||expired(c))urg+=100;
+  else if(c.vencimiento&&daysTo(c.vencimiento)<=30)urg+=90;
+  else if(c.vencimiento&&daysTo(c.vencimiento)<=90)urg+=60;
+  if(e==='Por validar')urg+=40; if(e==='En formalización')urg+=35;
+  if(missing(c).length)urg+=30; if(e==='Inactivo')urg=0;
+  return {name,steps:st,done:st.length-pend.length,total:st.length,urg};
+}
+
+/* ---------- navegación y estructura ---------- */
+const PUB=['beneficios','entrar'];
+const TABS=[['tablero','Tablero'],['convenios','Convenios'],['rutas','Hojas de ruta'],['contactos','Contactos'],['reportes','Reportes'],['columnas','Columnas'],['usuarios','Usuarios'],['datos','Datos y app']];
+const tabsFor=()=>TABS.filter(([k])=>k==='usuarios'?(cloudOn()&&isAdmin()):k==='columnas'?isAdmin():true);
+let tab='beneficios',focusId=null;
+function go(t,id){focusId=id||null;if(location.hash!=='#'+t)location.hash=t;else render()}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PUB.includes(h)||TABS.some(x=>x[0]===h)){tab=h;window.scrollTo(0,0);render()}});
+const isPub=()=>PUB.includes(tab);
+function paintShell(){
+  const pub=isPub();
+  const pend=ME?S.convenios.filter(c=>c.estado!=='Inactivo'&&ruta(c).urg>=60).length:0;
+  const NI={tablero:'tablero',convenios:'conv',rutas:'ruta',contactos:'users',reportes:'chart',columnas:'cols',usuarios:'shield',datos:'down'};
+  document.body.classList.toggle('app',!pub);
+  const site=$('#site');
+  if(pub){
+    site.className='site pubbar';
+    site.innerHTML=`<div class="wrap"><a class="logo" href="#beneficios" aria-label="Inicio"><span class="wordmark">Cooprudea<small>SOCIAL</small></span></a>
+     <nav class="nav" aria-label="Secciones"><a href="#beneficios" ${tab==='beneficios'?'aria-current="page"':''}>Beneficios</a><button data-sc="como">Cómo usarlos</button><button data-sc="contacto">Contacto</button></nav>
+     <div class="end">${endHTML(true)}</div></div>`;
+  }else{
+    site.className='site sideb';
+    const st=cloudOn()?`<span class="small muted" id="cst">${esc(CLOUD.status||'')}</span>`:'';
+    site.innerHTML=`<a class="brand" href="#tablero" aria-label="Inicio del panel"><span class="wordmark">Cooprudea</span><small>Gestor de convenios</small></a>
+     <button class="qs" id="qs" type="button">${ic('search')}<span>Buscar…</span><kbd>Ctrl K</kbd></button>
+     <nav aria-label="Secciones">${tabsFor().map(([k,l])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(NI[k])}${l}${k==='rutas'&&pend?`<span class="n">${pend}</span>`:''}</a>`).join('')}</nav>
+     <div class="me">${ME&&!ME.local?`<span><b>${esc(ME.nombre)}</b><small>${esc(ROLES[ME.rol]||ME.rol)}</small></span>`:`<span><b>Modo de prueba</b><small>Datos solo en este navegador</small></span>`}${st}
+      <div class="row"><a class="btn sm" href="#beneficios">Ver sitio público</a>${ME&&!ME.local?'<button class="btn sm" id="mc">Mi clave</button><button class="btn sm" id="out">Salir</button>':''}</div></div>`;
+    const q=$('#qs');if(q)q.onclick=openPalette;
+  }
+  $$('#site [data-sc]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.sc);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+  const mc=$('#mc');if(mc)mc.onclick=()=>openClave(false);
+  const out=$('#out');if(out)out.onclick=async()=>{await CLOUD.logout();ME=null;S=blank();location.hash='beneficios';tab='beneficios';render()};
+  $('#foot').hidden=!(pub&&tab!=='entrar');
+  $('#view').className=pub?'':'app-main';
+  if(pub&&tab!=='entrar')$('#foot').innerHTML=`<div class="wrap" id="contacto"><div><span class="wordmark">Cooprudea<small>SOCIAL</small></span><p style="margin-top:12px;opacity:.9">Cooprudea Social IAC · Cooperativa de Profesores de la Universidad de Antioquia</p></div>
+   <div><h4>Escríbenos</h4><p>${esc(CFG.correo)}<br>WhatsApp ${esc(CFG.whatsapp)}</p></div><div><h4>Visítanos</h4><p>${esc(CFG.sede)}</p></div>
+   <p class="legal">Los beneficios y condiciones pueden cambiar. Confirma la vigencia con Cooprudea Social antes de usarlos.</p></div>`;
+}
+function render(){
+  if(!PUB.includes(tab)&&!ME)tab=cloudOn()?'entrar':'beneficios';
+  if(ME&&!PUB.includes(tab)&&!tabsFor().some(x=>x[0]===tab))tab='tablero';
+  paintShell();const v=$('#view');
+  ({beneficios:vPublico,entrar:vEntrar,tablero:vTablero,convenios:vConvenios,rutas:vRutas,contactos:vContactos,reportes:vReportes,columnas:vColumnas,usuarios:vUsuarios,datos:vDatos})[tab](v);
+}
+function onCloudStatus(){const e=$('#cst');if(e&&CLOUD)e.textContent=CLOUD.status||''}
+async function onCloudRefresh(){if(!ME||$('#layer').innerHTML)return;try{S=normalize(await CLOUD.load());CLOUD.markSynced(S);render()}catch(e){}}
+
+/* ---------- Sesión, usuarios y roles ---------- */
+const ROLES={admin:'Administradora',gestor:'Gestor',analista:'Analista'};
+const ROL_DESC={admin:'Todo: convenios, columnas, datos y gestión de usuarios.',gestor:'Crea y edita convenios, contactos y hojas de ruta; importa datos.',analista:'Solo consulta y reportes. No modifica nada.'};
+function endHTML(pub){
+  if(!ME)return `<a class="btn pri sm" href="#${cloudOn()?'entrar':'tablero'}">Acceso del equipo</a>`;
+  return `<a class="btn pri sm" href="#tablero">Ir al panel</a>`;
+}
+async function afterLogin(perfil){
+  ME={id:perfil.id,rol:perfil.rol,nombre:perfil.nombre||perfil.email,email:perfil.email,debeCambiar:!!perfil.debe_cambiar};
+  S=normalize(await CLOUD.load());CLOUD.markSynced(S);CLOUD.active=true;
+}
+function vEntrar(v){
+  if(!cloudOn()){go('tablero');return}
+  if(ME){go('tablero');return}
+  v.innerHTML=`<section class="login-wrap"><div class="login-card">
+    <span class="wordmark dark">Cooprudea<small>SOCIAL</small></span>
+    <h1 style="font-size:1.9rem;font-weight:700">Entrar al gestor de convenios</h1>
+    <p class="muted" style="margin:8px 0 20px">Usa el correo y la clave que te dio la persona administradora.</p>
+    <form id="lf" novalidate><div class="field"><label for="le">Correo</label><input class="inp" id="le" type="email" autocomplete="username"></div>
+    <div class="field" style="margin-top:12px"><label for="lp">Clave</label><input class="inp" id="lp" type="password" autocomplete="current-password"></div>
+    <div id="lerr" hidden style="color:var(--bad);font-weight:700;margin-top:10px"></div>
+    <div style="margin-top:20px"><button class="btn pri lg" type="submit" id="lb" style="width:100%;justify-content:center">Entrar</button></div></form>
+    <p class="muted small" style="margin-top:14px">¿Olvidaste tu clave? Pídele a la administradora que te cree una nueva.</p>
+    <p style="margin-top:10px"><a class="small" href="#beneficios">← Volver al sitio de beneficios</a></p></div></section>`;
+  $('#le').focus();
+  $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#lb'),er=$('#lerr');er.hidden=true;
+    if(!$('#le').value.trim()||!$('#lp').value){er.textContent='Escribe tu correo y tu clave.';er.hidden=false;return}
+    b.disabled=true;b.textContent='Entrando…';
+    const r=await CLOUD.login($('#le').value.trim(),$('#lp').value);
+    if(r.error){b.disabled=false;b.textContent='Entrar';er.textContent=r.error;er.hidden=false;return}
+    try{await afterLogin(r.perfil)}catch(err){b.disabled=false;b.textContent='Entrar';er.textContent='Entraste, pero no se pudieron cargar los datos. Intenta de nuevo.';er.hidden=false;return}
+    location.hash='tablero';tab='tablero';render();if(ME.debeCambiar)openClave(true)};
+}
+function openClave(forced){
+  openDrawer(forced?'Elige tu propia clave':'Cambiar mi clave',forced?'La clave que te dieron es temporal. Cámbiala ahora.':'',`<form id="kf" novalidate><fieldset><legend>Nueva clave</legend><div class="fgrid">
+    <div class="field full" data-f="k1"><label for="k1">Nueva clave<span class="star">*</span></label><input class="inp" id="k1" type="password" autocomplete="new-password"><div class="hint">Mínimo 8 caracteres. Mejor si mezcla letras y números.</div><div class="err" hidden></div></div>
+    <div class="field full" data-f="k2"><label for="k2">Repite la clave<span class="star">*</span></label><input class="inp" id="k2" type="password" autocomplete="new-password"><div class="err" hidden></div></div></div></fieldset></form>`,
+    `<button class="btn pri" id="ks">Guardar clave</button>${forced?'':'<button class="btn" id="kc">Cancelar</button>'}`);
+  const kc=$('#kc');if(kc)kc.onclick=closeDrawer;
+  $('#ks').onclick=async()=>{
+    const a=$('#k1').value,b=$('#k2').value;let bad=0;
+    $$('#kf .field').forEach(f=>{f.classList.remove('bad');$('.err',f).hidden=true});
+    const err=(k,m)=>{bad++;const f=$(`[data-f="${k}"]`);f.classList.add('bad');const e=$('.err',f);e.textContent=m;e.hidden=false};
+    if(a.length<8)err('k1','Usa al menos 8 caracteres.');
+    if(a!==b)err('k2','Las dos claves deben ser iguales.');
+    if(bad)return;
+    const r=await CLOUD.changePassword(a);
+    if(r.error){err('k1',r.error);return}
+    ME.debeCambiar=false;closeDrawer();toast('Clave actualizada');
+  };
+}
+function genClave(){const al='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const a=new Uint32Array(12);crypto.getRandomValues(a);a.forEach(n=>s+=al[n%al.length]);return s}
+async function vUsuarios(v){
+  v.innerHTML=`<div class="head"><div><h2>Usuarios</h2><p>Quién puede entrar al gestor y qué puede hacer. Solo la administradora ve esta sección.</p></div></div><div class="card empty">Cargando usuarios…</div>`;
+  const r=await CLOUD.listUsers();
+  if(tab!=='usuarios')return;
+  if(r.error){v.innerHTML=`<div class="head"><div><h2>Usuarios</h2></div></div><div class="note bad">${esc(r.error)}</div>`;return}
+  const U=r.rows;
+  v.innerHTML=`<div class="head"><div><h2>Usuarios</h2><p>Quién puede entrar al gestor y qué puede hacer. Solo la administradora ve esta sección.</p></div></div>
+  <div class="grid g-tiles" style="margin-bottom:16px">${Object.keys(ROLES).map(k=>`<div class="card tile"><b style="font-size:1.4rem">${esc(ROLES[k])}</b><span>${esc(ROL_DESC[k])}</span></div>`).join('')}</div>
+  <div class="card"><div class="tbl-wrap" style="max-height:none"><table><thead><tr>${['Nombre','Correo','Rol','Estado',''].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>
+  ${U.map(u=>`<tr style="cursor:default"><td class="nm">${esc(u.nombre||'—')}${u.id===ME.id?'<small>Tú</small>':''}</td><td>${esc(u.email)}</td>
+   <td><select class="sel" data-ur="${esc(u.id)}" ${u.id===ME.id?'disabled':''} aria-label="Rol de ${esc(u.email)}">${Object.keys(ROLES).map(k=>`<option value="${k}" ${u.rol===k?'selected':''}>${esc(ROLES[k])}</option>`).join('')}</select></td>
+   <td><label class="row"><input type="checkbox" data-ua="${esc(u.id)}" ${u.activo?'checked':''} ${u.id===ME.id?'disabled':''}> ${u.activo?'Activo':'Desactivado'}</label></td>
+   <td style="white-space:nowrap"><button class="btn sm" data-uk="${esc(u.id)}" data-un="${esc(u.nombre||u.email)}">Nueva clave</button> ${u.id===ME.id?'':`<button class="btn sm danger" data-ud="${esc(u.id)}">Eliminar</button>`}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <section class="card pad" style="margin-top:16px;max-width:640px"><h3>Crear una cuenta</h3><p class="muted small" style="margin:4px 0 12px">La persona entra con su correo y la clave temporal, y al entrar elige la suya.</p>
+   <form id="uf" novalidate class="fgrid">
+    <div class="field" data-f="un"><label for="un">Nombre<span class="star">*</span></label><input class="inp" id="un"><div class="err" hidden></div></div>
+    <div class="field" data-f="ue"><label for="ue">Correo<span class="star">*</span></label><input class="inp" id="ue" type="email"><div class="err" hidden></div></div>
+    <div class="field" data-f="ur"><label for="ur">Rol</label><select class="sel" id="ur">${Object.keys(ROLES).map(k=>`<option value="${k}" ${k==='analista'?'selected':''}>${esc(ROLES[k])}</option>`).join('')}</select></div>
+    <div class="field" data-f="up"><label for="up">Clave temporal<span class="star">*</span></label><div class="row" style="flex-wrap:nowrap"><input class="inp" id="up" value="${genClave()}" style="flex:1"><button class="btn sm" type="button" id="ug">Otra</button></div><div class="err" hidden></div></div>
+    <div class="full"><button class="btn pri" type="submit" id="ub">Crear cuenta</button></div></form></section>`;
+  $('#ug').onclick=()=>{$('#up').value=genClave()};
+  const act=async(payload,msg)=>{const x=await CLOUD.userAction(payload);if(x.error){toast(x.error,'err');return false}toast(msg);vUsuarios($('#view'));return true};
+  $$('[data-ur]').forEach(s=>s.onchange=()=>act({accion:'rol',id:s.dataset.ur,rol:s.value},'Rol actualizado'));
+  $$('[data-ua]').forEach(c=>c.onchange=()=>act({accion:'activo',id:c.dataset.ua,activo:c.checked},c.checked?'Cuenta activada':'Cuenta desactivada'));
+  $$('[data-uk]').forEach(b=>b.onclick=()=>{const n=b.dataset.un,id=b.dataset.uk;
+    openDrawer('Nueva clave para '+n,'',`<fieldset><legend>Clave temporal</legend><div class="field"><label for="nk">Clave</label><div class="row" style="flex-wrap:nowrap"><input class="inp" id="nk" value="${genClave()}" style="flex:1"><button class="btn sm" type="button" id="nkc">Copiar</button></div><div class="hint">Entrégasela a la persona. Al entrar, deberá elegir una propia.</div></div></fieldset>`,`<button class="btn pri" id="nks">Guardar clave</button><button class="btn" id="nkx">Cancelar</button>`);
+    $('#nkc').onclick=()=>copyText($('#nk').value);$('#nkx').onclick=closeDrawer;
+    $('#nks').onclick=async()=>{const p=$('#nk').value;if(p.length<8){toast('Usa al menos 8 caracteres','err');return}const x=await CLOUD.userAction({accion:'clave',id,clave:p});if(x.error){toast(x.error,'err');return}closeDrawer();toast('Clave actualizada')}});
+  $$('[data-ud]').forEach(b=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Confirmar: eliminar cuenta';setTimeout(()=>{armed=false;if(b.isConnected)b.textContent='Eliminar'},4000);return}act({accion:'eliminar',id:b.dataset.ud},'Cuenta eliminada')}});
+  $('#uf').onsubmit=async e=>{e.preventDefault();
+    $$('#uf .field').forEach(f=>{f.classList.remove('bad');const er=$('.err',f);if(er)er.hidden=true});
+    const err=(k,m)=>{const f=$(`[data-f="${k}"]`);f.classList.add('bad');const x=$('.err',f);x.textContent=m;x.hidden=false};
+    const n=$('#un').value.trim(),em=$('#ue').value.trim(),p=$('#up').value;let bad=0;
+    if(!n){err('un','Escribe el nombre.');bad++}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err('ue','Escribe un correo válido.');bad++}
+    if(p.length<8){err('up','Usa al menos 8 caracteres.');bad++}
+    if(bad)return;
+    const b=$('#ub');b.disabled=true;b.textContent='Creando…';
+    const x=await CLOUD.userAction({accion:'crear',nombre:n,email:em,rol:$('#ur').value,clave:p});
+    b.disabled=false;b.textContent='Crear cuenta';
+    if(x.error){err('ue',x.error);return}
+    openDrawer('Cuenta creada','',`<div class="note ok">Entrégale estos datos a <b>${esc(n)}</b>. La clave solo se muestra ahora.</div><div class="sumtxt">Dirección: ${esc(location.href.split('#')[0])}\nCorreo: ${esc(em)}\nClave temporal: ${esc(p)}</div>`,`<button class="btn pri" id="cc2">Copiar datos</button><button class="btn" id="cx2">Cerrar</button>`);
+    $('#cc2').onclick=()=>copyText($('.sumtxt').textContent);$('#cx2').onclick=()=>{closeDrawer();vUsuarios($('#view'))};
+  };
+}
+function seedBanner(){
+  if(!(cloudOn()&&isAdmin()&&!S.convenios.length))return '';
+  return `<div class="note info"><b>La base de datos está vacía.</b> Puedes cargar los ${SEED.convenios.length} convenios y ${SEED.contactos.length} contactos de la Base maestra del 14/12/2026 para empezar.<div class="row" style="margin-top:8px"><button class="btn pri sm" id="seed">Cargar la Base maestra</button></div></div>`;
+}
+const pubRows=()=>(cloudOn()&&!ME)?(PUBROWS||[]):S.convenios.filter(isPublic);
+
+/* ---------- Sitio público ---------- */
+const PF={q:'',sector:''};
+function vPublico(v){
+  const pub=pubRows();
+  const secs=[...new Set(pub.map(c=>c.sector))].sort((a,b)=>a.localeCompare(b,'es'));
+  v.innerHTML=`
+  <section class="hero"><div class="wrap"><div>
+    <div class="eyebrow">Cooprudea Social</div>
+    <h1>Ser asociado <em>se nota</em></h1>
+    <p class="lead">Descuentos y servicios con aliados de la cooperativa, pensados para ti y para tu familia universitaria.</p>
+    <form class="searchbar" id="sf" role="search"><input id="pq" type="search" placeholder="Busca un aliado o un beneficio" aria-label="Buscar beneficios" value="${esc(PF.q)}"><button class="btn cta sm" type="submit">Buscar</button></form>
+    <div class="hstats"><div><b>${pub.length}</b><span>${plural(pub.length,'beneficio vigente','beneficios vigentes')}</span></div><div><b>${secs.length}</b><span>categorías</span></div><div><b>Tú y tu familia</b><span>pueden usarlos</span></div></div>
+  </div><div class="photo"><img src="${HERO_SRC}" alt="Asociados y comunidad de Cooprudea en distintos encuentros"></div></div></section>
+  <section class="sect" id="lista"><div class="wrap">
+    <div class="sect-h"><div><h2>¿Qué estás buscando?</h2><p class="muted" id="pc"></p></div></div>
+    <div class="cats" id="pchips" style="margin-bottom:26px"><button class="cb cat" data-s="" aria-pressed="${PF.sector===''}">${ic('grid')}Todos<span>${pub.length}</span></button>${secs.map(s=>`<button class="cb cat" data-s="${esc(s)}" aria-pressed="${PF.sector===s}">${ic(catIcon(s))}${esc(s)}<span>${pub.filter(c=>c.sector===s).length}</span></button>`).join('')}</div>
+    <div class="bgrid" id="pg"></div></div></section>
+  <section class="sect band" id="como"><div class="wrap"><h2 style="margin-bottom:20px">Cómo usar un beneficio</h2><div class="steps3">
+    <div><span class="num">1</span><span><h3>Elige el aliado</h3><p class="muted">Busca por nombre o por categoría y abre sus condiciones.</p></span></div>
+    <div><span class="num">2</span><span><h3>Identifícate como asociado</h3><p class="muted">Cada beneficio indica qué documento presentar y a quién aplica.</p></span></div>
+    <div><span class="num">3</span><span><h3>Disfrútalo</h3><p class="muted">Si tienes dudas, escríbenos y te ayudamos a usarlo.</p></span></div></div></div></section>
+  <section class="sect"><div class="wrap"><div class="cta-band"><div><h3>¿Conoces un aliado que le sirva a la comunidad?</h3><p>Cuéntanos y evaluamos un nuevo convenio.</p></div><a class="btn cta" href="#contacto" data-sc="contacto">Escríbenos</a></div></div></section>`;
+  $('#sf').onsubmit=e=>{e.preventDefault();PF.q=$('#pq').value;paintPub();$('#lista').scrollIntoView({behavior:'smooth'})};
+  $('#pq').oninput=()=>{PF.q=$('#pq').value;paintPub()};
+  $$('#pchips .cb').forEach(b=>b.onclick=()=>{PF.sector=b.dataset.s;$$('#pchips .cb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===PF.sector));paintPub()});
+  $$('[data-sc]',v).forEach(b=>b.onclick=e=>{e.preventDefault();const el=document.getElementById(b.dataset.sc);if(el)el.scrollIntoView({behavior:'smooth'})});
+  paintPub();
+  if(cloudOn()&&!ME)CLOUD.publicRows().then(r=>{if(JSON.stringify(r)!==JSON.stringify(PUBROWS)){PUBROWS=r;if(tab==='beneficios'&&!ME)vPublico($('#view'))}});
+}
+function paintPub(){
+  const q=PF.q.trim().toLowerCase();
+  const L=pubRows().filter(c=>(!PF.sector||c.sector===PF.sector)&&(!q||[c.aliado,c.sector,c.descripcion,c.resumen].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.aliado.localeCompare(b.aliado,'es'));
+  $('#pc').textContent=L.length?`${L.length} ${plural(L.length,'beneficio','beneficios')}`:'';
+  $('#pg').innerHTML=L.length?L.map(c=>`<article class="bcard" style="--h:${hue(c.sector)}"><div class="bar-top"></div><div class="in"><div class="top"><div class="ico">${ic(catIcon(c.sector))}</div><div><h3>${esc(c.aliado)}</h3><span class="sec">${esc(c.sector)}</span></div></div><p class="ben">${boldPct(esc(benefitLine(c)))}</p><div class="acts"><button class="more" data-b="${esc(c.id)}">Ver condiciones →</button></div></div></article>`).join('')
+    :`<div class="empty" style="grid-column:1/-1">No encontramos beneficios con esa búsqueda. Prueba con otra palabra o escríbenos a ${esc(CFG.correo)}.</div>`;
+  $$('#pg [data-b]').forEach(b=>b.onclick=()=>openBeneficio(b.dataset.b));
+}
+function openBeneficio(id){
+  const c=pubRows().find(x=>x.id===id);if(!c)return;
+  const vig=c.vencimiento?`Vigente hasta el ${fmtDate(c.vencimiento)}`:'Consulta la vigencia con Cooprudea Social';
+  openDrawer(c.aliado,`<span class="tag">${esc(c.sector)}</span>`,`
+   <div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:6px">El beneficio</h3><p>${boldPct(esc(c.descripcion))}</p></div>
+   <div class="card pad" style="margin-bottom:14px"><h3 style="margin-bottom:6px">Condiciones</h3><p>${esc(empty(c.requisitos)?'Consulta las condiciones con Cooprudea Social.':c.requisitos)}</p><p class="muted small" style="margin-top:8px">${esc(vig)}</p></div>
+   <div class="card pad"><h3 style="margin-bottom:6px">¿Dudas?</h3><p>Escríbenos a <b>${esc(CFG.correo)}</b> o por WhatsApp al <b>${esc(CFG.whatsapp)}</b>.</p></div>`,
+   `<a class="btn pri" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(ficha(c))}">${ic('chat')}Compartir por WhatsApp</a><button class="btn" id="cp">Copiar texto</button>`);
+  $('#cp').onclick=()=>copyText(ficha(c));
+}
+
+/* ---------- Tablero ---------- */
+function vTablero(v){
+  const real=S.convenios;
+  const cnt=e=>real.filter(c=>estadoShown(c)===e).length;
+  const inc=real.filter(c=>missing(c).length).length;
+  const prox=real.filter(c=>c.vencimiento&&c.estado!=='Inactivo'&&daysTo(c.vencimiento)<=90).sort((a,b)=>a.vencimiento.localeCompare(b.vencimiento));
+  const sinVenc=real.filter(c=>c.estado==='Activo'&&!c.vencimiento).length;
+  const sinCont=real.filter(c=>c.estado!=='Inactivo'&&empty(c.contacto)&&empty(c.correo)&&empty(c.telefono)&&!contactosDe(c.id).length).length;
+  const acts=[];
+  real.filter(c=>c.estado!=='Inactivo').forEach(c=>{const r=ruta(c);const p=r.steps.find(s=>!s.done);if(p)acts.push({c,p,urg:r.urg})});
+  acts.sort((a,b)=>b.urg-a.urg);
+  const sectors=[...new Set(real.map(c=>c.sector).filter(Boolean))];
+  const COL={Activo:'var(--ok)','En formalización':'var(--accent)','Por validar':'var(--info)',Prospecto:'var(--pros)',Vencido:'var(--bad)',Inactivo:'var(--idle)'};
+  const rows=sectors.map(s=>({s,n:real.filter(c=>c.sector===s).length})).sort((a,b)=>b.n-a.n);
+  const maxN=Math.max(1,...rows.map(r=>r.n));
+  v.innerHTML=`
+  <section class="greet"><div><div class="eyebrow">${new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}</div>
+    <h2>${(()=>{const h=new Date().getHours();return h<12?'Buen día':h<19?'Buenas tardes':'Buenas noches'})()}, ${esc(firstName())}</h2>
+    <p>${real.length?`Hoy hay <b>${cnt('Activo')}</b> ${plural(cnt('Activo'),'convenio activo','convenios activos')}, <b>${acts.filter(a=>a.urg>=60).length}</b> ${plural(acts.filter(a=>a.urg>=60).length,'tarea urgente','tareas urgentes')} y <b>${prox.length}</b> ${plural(prox.length,'vencimiento cercano','vencimientos cercanos')}.`:'Aún no hay convenios cargados. Empieza agregando el primero.'}</p></div>
+    ${canEdit()?'<button class="btn cta lg" id="nuevo">'+ic('plus')+'Nuevo convenio</button>':''}</section>
+  ${seedBanner()}
+  <div class="quick">
+    <a class="qa" href="#rutas">${ic('ruta')}Ver pendientes</a>
+    <a class="qa" href="#convenios" id="qe">${ic('list')}Todos los convenios</a>
+    <a class="qa" href="#reportes">${ic('chart')}Sacar un reporte</a>
+    <a class="qa" href="#datos">${ic('down')}Exportar a Excel</a>
+  </div>
+  <div class="grid g-tiles" style="margin-bottom:18px">
+    ${[['conv',real.length,'Registros en total',''],['check',cnt('Activo'),'Activos','Activo'],['clock',cnt('En formalización'),'En formalización','En formalización'],['search',cnt('Por validar'),'Por validar','Por validar'],['star',cnt('Prospecto'),'Prospectos','Prospecto'],['alert',prox.length,'Vencen en 90 días o ya vencieron','__v']]
+      .map(([i,n,l,f])=>`<button class="card tile ${f==='__v'&&prox.length?'hot':''}" data-ft="${esc(f)}"><span class="ti">${ic(i)}</span><b>${n}</b><span>${l}</span></button>`).join('')}
+  </div>
+  <div class="grid g-2">
+    <section class="card pad"><h3>Qué resolver primero</h3><p class="muted small" style="margin:4px 0 8px">El siguiente paso pendiente de cada convenio, de más a menos urgente.</p>
+      ${acts.length?`<ul class="list">${acts.slice(0,8).map(a=>`<li><button data-r="${esc(a.c.id)}"><span style="min-width:0"><b>${esc(a.c.aliado)}</b><br><span class="small muted">${esc(a.p.text.length>110?a.p.text.slice(0,107)+'…':a.p.text)}</span></span><span class="pill ${pillClass(estadoShown(a.c))}">${esc(estadoShown(a.c))}</span></button></li>`).join('')}</ul>`:`<div class="empty">No hay pendientes. Todo al día.</div>`}
+      ${acts.length>8?`<div style="margin-top:12px"><a href="#rutas" class="btn sm">Ver las ${acts.length} hojas de ruta</a></div>`:''}
+    </section>
+    <section class="card pad"><h3>Calidad de la información</h3>
+      <div style="display:grid;gap:14px;margin-top:14px">
+        ${[['Con todos los campos obligatorios',real.length-inc,real.length],['Activos con fecha de vencimiento',real.filter(c=>c.estado==='Activo'&&c.vencimiento).length,real.filter(c=>c.estado==='Activo').length],['Con algún contacto registrado',real.length-sinCont,real.length]]
+        .map(([t,a,b])=>{const p=b?Math.round(a/b*100):100;return `<div><div class="row" style="justify-content:space-between"><span>${t}</span><b class="tnum">${a} de ${b}</b></div><div class="bar ${p<60?'warn':''}"><i style="width:${p}%"></i></div></div>`}).join('')}
+      </div>
+      ${prox.length?`<h3 style="margin-top:20px">Vencimientos cercanos</h3><ul class="list">${prox.slice(0,5).map(c=>{const d=daysTo(c.vencimiento);return `<li><button data-r="${esc(c.id)}"><span><b>${esc(c.aliado)}</b><br><span class="small muted">${fmtDate(c.vencimiento)}</span></span><span class="pill ${d<0?'p-Vencido':'p-Enformalización'}">${d<0?'Vencido hace '+(-d)+' d':'En '+d+' d'}</span></button></li>`}).join('')}</ul>`:`<p class="muted small" style="margin-top:16px">Ningún convenio vence en los próximos 90 días.${sinVenc?` Ojo: ${sinVenc} ${plural(sinVenc,'activo no tiene','activos no tienen')} fecha registrada, así que no se les puede avisar.`:''}</p>`}
+    </section>
+  </div>
+  <section class="card pad" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Convenios por sector y estado</h3>
+    <div class="legend">${ESTADOS.map(e=>`<span style="--c:${COL[e]}">${e}</span>`).join('')}</div></div>
+    <div style="display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:10px 14px;margin-top:14px;align-items:center">
+    ${rows.map(r=>`<span>${esc(r.s)}</span><div class="sbar" style="width:${Math.max(12,r.n/maxN*100)}%">${ESTADOS.map(e=>{const n=real.filter(c=>c.sector===r.s&&estadoShown(c)===e).length;return n?`<i style="flex:${n};background:${COL[e]}" title="${e}: ${n}"></i>`:''}).join('')}</div><b class="tnum">${r.n}</b>`).join('')}
+    </div></section>`;
+  if($('#nuevo'))$('#nuevo').onclick=()=>openConvenio(null);
+  const sb=$('#seed');if(sb)sb.onclick=()=>{S.convenios=clone(SEED.convenios);S.contactos=clone(SEED.contactos).map(x=>Object.assign(x,{uid:uid()}));save();toast('Base maestra cargada');render()};
+  $$('[data-r]',v).forEach(b=>b.onclick=()=>go('rutas',b.dataset.r));
+  $$('[data-ft]',v).forEach(b=>b.onclick=()=>{const f=b.dataset.ft;if(f==='__v')return go('reportes');F.estado=f;F.vista=f?'etapas':F.vista;go('convenios')});
+}
+
+/* ---------- Convenios ---------- */
+const F={q:'',estado:'',sector:'',tipo:'',inc:false,sort:'id',dir:1,vista:'tabla'};
+function vConvenios(v){
+  v.innerHTML=`
+  <div class="head"><div><h2>Convenios</h2><p>Lista completa. Toca una fila para editarla. Las columnas con <span style="color:var(--accent-ink);font-weight:800">*</span> son obligatorias al agregar.</p></div>
+    <div class="row"><div class="seg" role="group" aria-label="Vista"><button type="button" data-vw="tabla" aria-pressed="${F.vista==='tabla'}">${ic('list')}Lista</button><button type="button" data-vw="etapas" aria-pressed="${F.vista==='etapas'}">${ic('grid')}Por etapas</button></div>${canEdit()?'<button class="btn pri" id="nuevo">'+ic('plus')+'Nuevo convenio</button>':''}</div></div>
+  <div class="tools">
+    <input class="inp search" id="q" type="search" placeholder="Buscar aliado, beneficio, contacto…" aria-label="Buscar" value="${esc(F.q)}">
+    <select class="sel" id="fe" aria-label="Estado"><option value="">Todos los estados</option>${ESTADOS.map(e=>`<option ${F.estado===e?'selected':''}>${e}</option>`).join('')}</select>
+    <select class="sel" id="fs" aria-label="Sector"><option value="">Todos los sectores</option>${opts('sector').filter(s=>S.convenios.some(c=>c.sector===s)).map(e=>`<option ${F.sector===e?'selected':''}>${esc(e)}</option>`).join('')}</select>
+    <select class="sel" id="ft" aria-label="Tipo"><option value="">Todos los tipos</option>${opts('tipo').map(e=>`<option ${F.tipo===e?'selected':''}>${esc(e)}</option>`).join('')}</select>
+    <label class="row small"><input type="checkbox" id="fi" ${F.inc?'checked':''}> Solo incompletos</label>
+    <details class="menu"><summary class="btn">Columnas visibles</summary><div class="pop">${S.cols.map(c=>`<label><input type="checkbox" data-vc="${c.key}" ${c.visible?'checked':''} ${c.lock?'disabled':''}> ${esc(c.label)}</label>`).join('')}</div></details>
+  </div>
+  <div class="card" id="tcard"><div class="tbl-wrap" id="tw"></div></div><div id="kb"></div><p class="muted small" id="cnt" style="margin-top:8px"></p>`;
+  $$('[data-vw]',v).forEach(b=>b.onclick=()=>{F.vista=b.dataset.vw;$$('[data-vw]',v).forEach(x=>x.setAttribute('aria-pressed',x.dataset.vw===F.vista));paintTable()});
+  if($('#nuevo'))$('#nuevo').onclick=()=>openConvenio(null);
+  const upd=()=>{F.q=$('#q').value;F.estado=$('#fe').value;F.sector=$('#fs').value;F.tipo=$('#ft').value;F.inc=$('#fi').checked;paintTable()};
+  ['q','fe','fs','ft','fi'].forEach(i=>$('#'+i).addEventListener(i==='q'?'input':'change',upd));
+  $$('[data-vc]').forEach(cb=>cb.onchange=()=>{col(cb.dataset.vc).visible=cb.checked;save();paintTable()});
+  paintTable();
+}
+function filtered(){
+  const q=F.q.trim().toLowerCase();
+  let L=S.convenios.filter(c=>(!F.estado||estadoShown(c)===F.estado)&&(!F.sector||c.sector===F.sector)&&(!F.tipo||c.tipo===F.tipo)&&(!F.inc||missing(c).length)
+    &&(!q||S.cols.some(k=>String(c[k.key]??'').toLowerCase().includes(q))));
+  const k=F.sort;
+  L.sort((a,b)=>{const x=a[k]??'',y=b[k]??'';return String(x).localeCompare(String(y),'es',{numeric:true})*F.dir});
+  return L;
+}
+function cell(c,k){
+  const v=c[k.key];
+  if(k.key==='aliado')return `<td class="nm">${esc(v)}${missing(c).length?`<small class="miss">Faltan ${missing(c).length} obligatorios</small>`:`<small>${esc(c.id)}${isPublic(c)?' · visible a asociados':''}</small>`}</td>`;
+  if(k.key==='estado')return `<td><span class="pill ${pillClass(estadoShown(c))}">${esc(estadoShown(c))}</span></td>`;
+  if(empty(v))return `<td class="dash">${k.required?'<span class="miss">Falta</span>':'—'}</td>`;
+  if(k.type==='date')return `<td class="tnum" style="white-space:nowrap">${fmtDate(v)}${k.key==='vencimiento'&&daysTo(v)<=90&&c.estado!=='Inactivo'?` <span class="pill ${daysTo(v)<0?'p-Vencido':'p-Enformalización'}">${daysTo(v)<0?'vencido':daysTo(v)+' d'}</span>`:''}</td>`;
+  if(k.type==='longtext')return `<td title="${esc(v)}"><div class="clip">${esc(v)}</div></td>`;
+  return `<td>${esc(v)}</td>`;
+}
+function paintKanban(L){
+  const cols=ESTADOS;
+  $('#kb').innerHTML=`<div class="kan">${cols.map(e=>{const items=L.filter(c=>estadoShown(c)===e);return `<div class="kcol" data-e="${esc(e)}"><h4><span class="pill ${pillClass(e)}">${esc(e)}</span><span class="c">${items.length}</span></h4>${items.map(c=>`<div class="kc" data-id="${esc(c.id)}" ${canEdit()?'draggable="true"':''} tabindex="0"><b>${esc(c.aliado)}</b><div class="m"><span class="tag">${esc(c.sector||'Sin sector')}</span>${c.vencimiento?`<span>${ic('clock')} ${fmtDate(c.vencimiento)}</span>`:''}${missing(c).length?`<span class="miss">Faltan ${missing(c).length}</span>`:''}</div></div>`).join('')||'<p class="muted small" style="padding:6px">Nada aquí.</p>'}</div>`}).join('')}</div>${canEdit()?'<p class="muted small">Arrastra una tarjeta a otra columna para cambiar su estado.</p>':''}`;
+  $$('#kb .kc').forEach(k=>{k.onclick=()=>openConvenio(k.dataset.id);k.onkeydown=e=>{if(e.key==='Enter')openConvenio(k.dataset.id)};
+    k.ondragstart=e=>{e.dataTransfer.setData('text/plain',k.dataset.id);e.dataTransfer.effectAllowed='move'}});
+  if(canEdit())$$('#kb .kcol').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');
+    col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const c=S.convenios.find(x=>x.id===id);if(!c||c.estado===col.dataset.e)return;c.estado=col.dataset.e;save();toast(`${c.aliado}: ${col.dataset.e}`);paintTable()}});
+}
+function paintTable(){
+  const L=filtered();
+  $('#tcard').hidden=F.vista!=='tabla';$('#kb').hidden=F.vista!=='etapas';
+  if(F.vista==='etapas'){paintKanban(L);$('#cnt').textContent=`${L.length} de ${S.convenios.length} registros`;return}const showCols=visCols().filter(k=>k.key!=='id');
+  $('#tw').innerHTML=L.length?`<table><thead><tr>${showCols.map(k=>`<th data-s="${k.key}" aria-sort="${F.sort===k.key?(F.dir>0?'ascending':'descending'):'none'}">${esc(k.label)}${k.required?' <span class="req">*</span>':''}${F.sort===k.key?(F.dir>0?' ↑':' ↓'):''}</th>`).join('')}<th style="cursor:default">Completitud</th></tr></thead>
+  <tbody>${L.map(c=>`<tr data-id="${esc(c.id)}" tabindex="0">${showCols.map(k=>cell(c,k)).join('')}<td style="min-width:90px"><div class="bar ${completeness(c)<60?'warn':''}"><i style="width:${completeness(c)}%"></i></div><span class="small muted tnum">${completeness(c)}%</span></td></tr>`).join('')}</tbody></table>`
+  :`<div class="empty">Ningún convenio coincide con los filtros.</div>`;
+  $('#cnt').textContent=`${L.length} de ${S.convenios.length} registros`;
+  $$('#tw th[data-s]').forEach(th=>th.onclick=()=>{const k=th.dataset.s;if(F.sort===k)F.dir*=-1;else{F.sort=k;F.dir=1}paintTable()});
+  $$('#tw tbody tr').forEach(tr=>{tr.onclick=()=>openConvenio(tr.dataset.id);tr.onkeydown=e=>{if(e.key==='Enter')openConvenio(tr.dataset.id)}});
+}
+
+/* ---------- Cajón y formulario ---------- */
+function openDrawer(title,sub,body,footer){
+  closeDrawer();
+  const L=$('#layer');
+  L.innerHTML=`<div class="scrim" id="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><div><h2>${esc(title)}</h2>${sub?`<div class="muted small" style="margin-top:6px">${sub}</div>`:''}</div><button class="btn sm" id="dx" aria-label="Cerrar">Cerrar ✕</button></header><div class="body" id="dbody">${body}</div><footer id="dfoot">${footer||''}</footer></aside>`;
+  $('#scrim').onclick=closeDrawer;$('#dx').onclick=closeDrawer;
+  document.addEventListener('keydown',escKey);
+}
+function escKey(e){if(e.key==='Escape')closeDrawer()}
+function closeDrawer(){$('#layer').innerHTML='';document.removeEventListener('keydown',escKey)}
+function fieldHTML(k,val,idp){
+  const id=idp+k.key,star=k.required?'<span class="star" title="Obligatorio">*</span>':'';
+  let inp;
+  if(k.type==='longtext')inp=`<textarea id="${id}" name="${k.key}">${esc(val)}</textarea>`;
+  else if(k.type==='select'||k.type==='bool'){const o=k.type==='bool'?['Sí','No']:(k.options||[]);inp=`<select class="sel" id="${id}" name="${k.key}"><option value="">Elegir…</option>${o.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+  else if(k.type==='list'){inp=`<input class="inp" id="${id}" name="${k.key}" list="dl-${k.key}" value="${esc(val)}" autocomplete="off"><datalist id="dl-${k.key}">${opts(k.key).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`}
+  else{const t={date:'date',number:'number',email:'email',url:'url',phone:'tel'}[k.type]||'text';inp=`<input class="inp" id="${id}" name="${k.key}" type="${t}" ${k.type==='number'?'step="any"':''} value="${esc(val)}">`}
+  const full=(k.type==='longtext'||k.key==='aliado'||k.key==='resumen')?' full':'';
+  return `<div class="field${full}" data-f="${k.key}"><label for="${id}">${esc(k.label)}${star}</label>${inp}${k.hint?`<div class="hint">${esc(k.hint)}</div>`:''}<div class="err" hidden></div></div>`;
+}
+function openConvenio(id,preset){
+  const isNew=!id;
+  const c=isNew?Object.assign({id:nextId(),estado:'Por validar'},preset||{}):clone(byId(id));
+  const groups=[];S.cols.forEach(k=>{const g=k.group||'Campos adicionales';let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,k:[]});G.k.push(k)});
+  const body=`<div id="simbox"></div><form id="cf" novalidate>${groups.map(G=>`<fieldset><legend>${esc(G.g)}</legend><div class="fgrid">${G.k.map(k=>fieldHTML(k,c[k.key],'f_')).join('')}</div></fieldset>`).join('')}</form>`
+   +(!isNew?`<fieldset class="notas"><legend>Seguimiento y notas</legend>${canEdit()?'<div class="field"><textarea id="nt" placeholder="Ej.: Llamé a Santiago, enviará la propuesta el viernes." aria-label="Nueva nota"></textarea></div><div style="margin:8px 0 12px"><button class="btn sm pri" type="button" id="na">'+ic('plus')+'Agregar nota</button></div>':''}<ul id="nl"></ul></fieldset>`:'')
+   +(!isNew?(()=>{const cs=contactosDe(c.id);return `<fieldset><legend>Contactos registrados (${cs.length})</legend>${cs.length?`<ul class="sim">${cs.map(x=>`<li>${esc(x.nombre)}${x.cargo?' · '+esc(x.cargo):''}${x.correo?' · '+esc(x.correo):''}</li>`).join('')}</ul>`:'<span class="muted small">Ninguno todavía.</span>'} <div style="margin-top:8px"><button class="btn sm" id="gc" type="button">Gestionar contactos</button></div></fieldset>`})():'');
+  const foot=`<button class="btn pri" id="sv">${isNew?'Agregar convenio':'Guardar cambios'}</button><button class="btn" id="cn">Cancelar</button><span style="flex:1"></span>${!isNew?'<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(ficha(c))+'">'+ic('chat')+'Compartir ficha</a><button class="btn sm" id="rt">Ver hoja de ruta</button><button class="btn sm danger" id="dl">Eliminar</button>':''}`;
+  openDrawer(isNew?'Nuevo convenio':c.aliado,isNew?'Los campos con * son obligatorios.':`<span class="pill ${pillClass(estadoShown(c))}">${esc(estadoShown(c))}</span> · ${esc(c.id)}`,body,foot);
+  const form=$('#cf');
+  const read=()=>{const o={};S.cols.forEach(k=>{const el=form.elements[k.key];if(el)o[k.key]=el.value.trim()});return o};
+  const paintSim=()=>{
+    const cur=Object.assign({},c,read(),{id:c.id});const sim=similares(cur);const box=$('#simbox');
+    const dup=sim.filter(s=>s.dup),oth=sim.filter(s=>!s.dup);let h='';
+    if(dup.length)h+=`<div class="note bad"><b>Posible duplicado.</b> Ya existe ${dup.map(s=>esc(s.o.id+' · '+s.o.aliado)).join(', ')}.</div>`;
+    if(!empty(cur.sector)&&oth.length)h+=`<div class="note info"><b>Ya hay ${oth.length} ${plural(oth.length,'registro','registros')} en el sector ${esc(cur.sector)}:</b><ul>${oth.slice(0,6).map(s=>`<li>${esc(s.o.aliado)} (${esc(s.o.estado)})</li>`).join('')}</ul></div>`;
+    else if(!empty(cur.sector))h+=`<div class="note ok">Es el primer registro de este sector: amplía la cobertura para los asociados.</div>`;
+    box.innerHTML=h;
+  };
+  ['aliado','sector'].forEach(k=>{const el=form.elements[k];if(el)el.addEventListener('input',paintSim)});paintSim();
+  const first=form.elements[isNew?'aliado':'estado'];if(first)first.focus();
+  $('#cn').onclick=closeDrawer;
+  if(!canEdit()){$$('#cf input,#cf select,#cf textarea').forEach(e=>e.disabled=true);['sv','dl'].forEach(i=>{const b=$('#'+i);if(b)b.hidden=true});$('#cn').textContent='Cerrar';$('#simbox').innerHTML='<div class="note info">Tu rol es de consulta: puedes ver este convenio, no modificarlo.</div>'}
+  $('#sv').onclick=()=>{
+    const o=read();let bad=0;
+    $$('.field',form).forEach(f=>{f.classList.remove('bad');$('.err',f).hidden=true});
+    S.cols.forEach(k=>{
+      const f=$(`[data-f="${k.key}"]`,form);if(!f)return;const val=o[k.key];let m='';
+      if(k.required&&empty(val))m='Este campo es obligatorio.';
+      else if(k.type==='email'&&val&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val))m='Escribe un correo válido.';
+      else if(k.type==='url'&&val&&!/^https?:\/\//.test(val))m='El enlace debe empezar por https://';
+      else if(k.type==='number'&&val&&isNaN(+val))m='Escribe solo un número.';
+      if(m){bad++;f.classList.add('bad');const e=$('.err',f);e.textContent=m;e.hidden=false}
+    });
+    if(o.id&&S.convenios.some(x=>x.id===o.id&&(isNew||x.id!==c.id))){bad++;const f=$('[data-f="id"]',form);f.classList.add('bad');const e=$('.err',f);e.textContent='Ya existe un convenio con ese ID.';e.hidden=false}
+    if(bad){toast(`Revisa ${bad} ${plural(bad,'campo','campos')}`,'err');const f=$('.field.bad',form);if(f)f.scrollIntoView({block:'center'});return}
+    ['sector','tipo'].forEach(k=>{if(o[k]){S.listas[k]=S.listas[k]||[];if(!S.listas[k].includes(o[k]))S.listas[k].push(o[k])}});
+    if(isNew)S.convenios.push(o);else{const i=S.convenios.findIndex(x=>x.id===c.id);S.convenios[i]=Object.assign({},S.convenios[i],o)}
+    save();closeDrawer();toast(isNew?'Convenio agregado':'Cambios guardados');render();
+  };
+  if(!isNew){
+    const paintNotas=()=>{const cur=S.convenios.find(x=>x.id===c.id)||{};const L=(cur.notas||[]).slice().reverse();$('#nl').innerHTML=L.length?L.map(n=>`<li><small>${fmtDate(n.f)}${n.por?' · '+esc(n.por):''}</small>${esc(n.t)}</li>`).join(''):'<li class="muted small">Todavía no hay notas. Aquí queda el historial de llamadas, acuerdos y pendientes.</li>'};
+    paintNotas();
+    if($('#na'))$('#na').onclick=()=>{const t=$('#nt').value.trim();if(!t)return;const cur=S.convenios.find(x=>x.id===c.id);cur.notas=(cur.notas||[]).concat([{f:localISO(),t,por:ME&&!ME.local?ME.nombre:''}]);save();$('#nt').value='';paintNotas();toast('Nota guardada')};
+    $('#rt').onclick=()=>{closeDrawer();go('rutas',c.id)};
+    $('#gc').onclick=()=>{closeDrawer();CF.convenio=c.id;go('contactos')};
+    let armed=false;$('#dl').onclick=function(){if(!armed){armed=true;this.textContent='Confirmar: eliminar definitivamente';setTimeout(()=>{armed=false;if(this.isConnected)this.textContent='Eliminar'},4000);return}
+      S.convenios=S.convenios.filter(x=>x.id!==c.id);S.contactos=S.contactos.filter(x=>x.convenioId!==c.id);delete S.rutas[c.id];save();closeDrawer();toast('Convenio eliminado');render()};
+  }
+}
+
+
+/* ---------- Búsqueda rápida (Ctrl+K) ---------- */
+function openPalette(){
+  if(!ME||$('#pal'))return;
+  const d=document.createElement('div');d.className='pal';d.id='pal';
+  d.innerHTML=`<div class="box"><input id="pi" type="search" placeholder="Busca un convenio o ve a una sección…" aria-label="Búsqueda rápida"><ul id="pl"></ul></div>`;
+  document.body.appendChild(d);
+  let sel=0,items=[];
+  const close=()=>{d.remove();document.removeEventListener('keydown',kd,true)};
+  const paint=()=>{
+    const q=$('#pi').value.trim().toLowerCase();
+    const secs=tabsFor().filter(([k,l])=>!q||l.toLowerCase().includes(q)).map(([k,l])=>({ic:'home',t:l,k:'Ir a',run:()=>go(k)}));
+    const cv=q?S.convenios.filter(c=>[c.aliado,c.sector,c.id,c.contacto].join(' ').toLowerCase().includes(q)).slice(0,8).map(c=>({ic:catIcon(c.sector),t:c.aliado,k:estadoShown(c),run:()=>openConvenio(c.id)})):[];
+    items=cv.concat(secs);sel=Math.min(sel,Math.max(0,items.length-1));
+    $('#pl').innerHTML=items.length?items.map((x,i)=>`<li><button data-i="${i}" class="${i===sel?'on':''}">${ic(x.ic)}<span>${esc(x.t)}</span><span class="k">${esc(x.k)}</span></button></li>`).join(''):'<li class="muted" style="padding:14px">Sin resultados.</li>';
+    $$('#pl button').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];close();it.run()});
+  };
+  const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(items.length-1,sel+1);paint()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);paint()}else if(e.key==='Enter'&&items[sel]){e.preventDefault();const it=items[sel];close();it.run()}};
+  document.addEventListener('keydown',kd,true);
+  d.onclick=e=>{if(e.target===d)close()};
+  $('#pi').oninput=()=>{sel=0;paint()};paint();$('#pi').focus();
+}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}});
+
+/* ---------- Hojas de ruta ---------- */
+const RF={q:'',estado:'',pend:true,open:new Set()};
+function ficha(c){
+  const d=[`*${c.aliado}* · beneficio para asociados de Cooprudea`];
+  if(c.descripcion)d.push(c.descripcion);
+  if(c.requisitos)d.push('Condiciones: '+c.requisitos);
+  if(c.vencimiento)d.push('Vigente hasta: '+fmtDate(c.vencimiento));
+  d.push(`Más información: ${CFG.correo} · WhatsApp ${CFG.whatsapp}`);
+  return d.join('\n');
+}
+function vRutas(v){
+  if(focusId){RF.open.add(focusId);RF.q='';RF.estado='';}
+  v.innerHTML=`
+  <div class="head"><div><h2>Hojas de ruta</h2><p>Cada convenio tiene una lista de pasos que sale de la información que ya registraste. Los pasos <span class="fchip on" style="font-weight:800">automáticos</span> se cumplen solos cuando completas el dato.</p></div></div>
+  <div class="tools">
+    <input class="inp search" id="rq" type="search" placeholder="Buscar convenio…" aria-label="Buscar" value="${esc(RF.q)}">
+    <select class="sel" id="re" aria-label="Estado"><option value="">Todos los estados</option>${ESTADOS.map(e=>`<option ${RF.estado===e?'selected':''}>${e}</option>`).join('')}</select>
+    <label class="row small"><input type="checkbox" id="rp" ${RF.pend?'checked':''}> Ocultar los que ya están al día</label>
+  </div>
+  <div id="rl"></div>
+  <section class="card pad" style="margin-top:24px"><h3>Cobertura por sector: dónde hacen falta aliados</h3>
+    <p class="muted small" style="margin:4px 0 14px">Un sector con pocos convenios activos es donde un aliado nuevo aporta más a los asociados. Los sectores sin registros son ideas de partida, no una lista oficial de Cooprudea.</p><div id="cov"></div></section>`;
+  const upd=()=>{RF.q=$('#rq').value;RF.estado=$('#re').value;RF.pend=$('#rp').checked;paintRutas()};
+  $('#rq').oninput=upd;$('#re').onchange=upd;$('#rp').onchange=upd;
+  paintRutas();paintCov();
+  if(focusId){const el=$(`[data-rid="${CSS.escape(focusId)}"]`);if(el)el.scrollIntoView({block:'start'});focusId=null}
+}
+function paintRutas(){
+  const q=RF.q.trim().toLowerCase();
+  let L=S.convenios.filter(c=>(!RF.estado||estadoShown(c)===RF.estado)&&(!q||(c.aliado+' '+(c.sector||'')).toLowerCase().includes(q))).map(c=>({c,r:ruta(c)}));
+  if(RF.pend)L=L.filter(x=>x.r.done<x.r.total||RF.open.has(x.c.id));
+  L.sort((a,b)=>b.r.urg-a.r.urg);
+  $('#rl').innerHTML=L.length?L.map(({c,r})=>{
+    const u=utilidad(c),sim=similares(c).slice(0,6),p=Math.round(r.done/r.total*100);
+    return `<details class="card ruta" data-rid="${esc(c.id)}" ${RF.open.has(c.id)?'open':''}>
+      <summary><div class="t"><b>${esc(c.aliado)}</b><span class="pill ${pillClass(estadoShown(c))}">${esc(estadoShown(c))}</span><span class="tag">${esc(c.sector||'Sin sector')}</span><span class="muted small">${esc(r.name)}</span></div>
+      <div class="prog"><div class="bar ${p<40?'warn':''}"><i style="width:${p}%"></i></div><span class="small tnum">${r.done}/${r.total}</span><div class="score" style="--s:${u.score}" title="Indicador de utilidad: ${u.score} de 100"><span>${u.score}</span></div></div></summary>
+      <div class="inner"><div><h4 style="margin:0 0 8px">Pasos</h4><ul class="steps">${r.steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" ${s.done?'checked':''} ${(s.auto||!canEdit())?'disabled':''} data-c="${esc(c.id)}" data-k="${s.key}" aria-label="${esc(s.text)}"><span><span class="tx">${esc(s.text)}</span>${s.auto?'<span class="auto">automático</span>':''}${s.why?`<span class="why">${esc(s.why)}</span>`:''}</span></li>`).join('')}</ul></div>
+      <div class="side"><div class="blk"><h4>Utilidad para Cooprudea <span class="muted small">(${u.score}/100, orientativo)</span></h4><div class="fchips">${u.factors.map(f=>`<span class="fchip ${f.ok?'on':'off'}">${esc(f.t)}</span>`).join('')}</div></div>
+      <div class="blk"><h4>¿Ya existe algo parecido?</h4>${sim.length?`<ul class="sim">${sim.map(s=>`<li>${s.dup?'<b>Mismo aliado:</b> ':''}${esc(s.o.aliado)} <span class="muted">(${esc(s.o.estado)})</span></li>`).join('')}</ul>`:'<span class="muted small">No hay otro registro en este sector.</span>'}</div>
+      <div class="row"><button class="btn sm" data-ed="${esc(c.id)}">Editar datos</button>${c.estado==='Activo'?`<button class="btn sm pri" data-fc="${esc(c.id)}">Copiar ficha para asociados</button>`:`<span class="muted small">La ficha para asociados se habilita cuando el estado es Activo.</span>`}</div></div></div></details>`}).join('')
+    :`<div class="card empty">No hay hojas de ruta con esos filtros.</div>`;
+  $$('#rl details').forEach(d=>d.addEventListener('toggle',()=>{d.open?RF.open.add(d.dataset.rid):RF.open.delete(d.dataset.rid)}));
+  $$('#rl [data-k]').forEach(cb=>cb.onchange=()=>{const id=cb.dataset.c;S.rutas[id]=S.rutas[id]||{};S.rutas[id][cb.dataset.k]=cb.checked;save();paintShell();paintRutas()});
+  $$('#rl [data-ed]').forEach(b=>b.onclick=()=>openConvenio(b.dataset.ed));
+  $$('#rl [data-fc]').forEach(b=>b.onclick=()=>copyText(ficha(byId(b.dataset.fc))));
+}
+function paintCov(){
+  const secs=[...new Set([...opts('sector')])];
+  const rows=secs.map(s=>({s,a:S.convenios.filter(c=>c.sector===s&&c.estado==='Activo').length,f:S.convenios.filter(c=>c.sector===s&&['En formalización','Por validar'].includes(c.estado)).length,p:S.convenios.filter(c=>c.sector===s&&c.estado==='Prospecto').length})).sort((a,b)=>a.a-b.a||a.f-b.f||a.s.localeCompare(b.s,'es'));
+  $('#cov').innerHTML=`<div class="tbl-wrap" style="max-height:none"><table><thead><tr>${['Sector','Activos','En trámite','Prospectos','Lectura',''].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr style="cursor:default"><td><b>${esc(r.s)}</b></td><td class="tnum">${r.a}</td><td class="tnum">${r.f}</td><td class="tnum">${r.p}</td><td>${r.a===0?(r.f+r.p?'<span class="pill p-Enformalización">En trámite, aún sin activos</span>':'<span class="pill p-Prospecto">Oportunidad sin explorar</span>'):r.a<=1?'<span class="pill p-Porvalidar">Cobertura mínima</span>':'<span class="pill p-Activo">Cubierto</span>'}</td><td>${canEdit()?`<button class="btn sm" data-ps="${esc(r.s)}">Registrar prospecto</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+  $$('[data-ps]').forEach(b=>b.onclick=()=>openConvenio(null,{sector:b.dataset.ps,estado:'Prospecto'}));
+}
+
+/* ---------- Contactos ---------- */
+const CF={q:'',convenio:''};
+function vContactos(v){
+  v.innerHTML=`<div class="head"><div><h2>Contactos</h2><p>Directorio de personas de cada aliado. Un convenio puede tener varios contactos (comercial, contractual, operativo…).</p></div>${canEdit()?'<button class="btn pri" id="nc">+ Nuevo contacto</button>':''}</div>
+  <div class="tools"><input class="inp search" id="cq" type="search" placeholder="Buscar nombre, cargo o correo…" aria-label="Buscar" value="${esc(CF.q)}">
+  <select class="sel" id="cv" aria-label="Convenio"><option value="">Todos los convenios</option>${S.convenios.map(c=>`<option value="${esc(c.id)}" ${CF.convenio===c.id?'selected':''}>${esc(c.aliado)}</option>`).join('')}</select></div>
+  <div class="card"><div class="tbl-wrap" id="ct"></div></div><p class="muted small" id="cc" style="margin-top:8px"></p>`;
+  const upd=()=>{CF.q=$('#cq').value;CF.convenio=$('#cv').value;paintContactos()};
+  $('#cq').oninput=upd;$('#cv').onchange=upd;if($('#nc'))$('#nc').onclick=()=>openContacto(null);paintContactos();
+}
+function paintContactos(){
+  const q=CF.q.toLowerCase();
+  const L=S.contactos.map((x,i)=>({x,i})).filter(({x})=>(!CF.convenio||x.convenioId===CF.convenio)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)));
+  $('#ct').innerHTML=L.length?`<table><thead><tr>${['Convenio','Nombre','Cargo o función','Teléfono','Correo','Tipo'].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>${L.map(({x,i})=>{const c=byId(x.convenioId);return `<tr data-i="${i}" tabindex="0"><td class="nm">${esc(c?c.aliado:x.convenioId)}<small>${esc(x.convenioId)}</small></td><td>${esc(x.nombre)}</td><td>${esc(x.cargo||'—')}</td><td>${esc(x.telefono||'—')}</td><td>${esc(x.correo||'—')}</td><td><span class="tag">${esc(x.tipo||'—')}</span></td></tr>`}).join('')}</tbody></table>`:`<div class="empty">No hay contactos con esos filtros.</div>`;
+  $('#cc').textContent=`${L.length} de ${S.contactos.length} contactos`;
+  $$('#ct tbody tr').forEach(tr=>{tr.onclick=()=>openContacto(+tr.dataset.i);tr.onkeydown=e=>{if(e.key==='Enter')openContacto(+tr.dataset.i)}});
+}
+function openContacto(i){
+  const isNew=i==null;const x=isNew?{convenioId:CF.convenio||'',tipo:'Comercial'}:S.contactos[i];
+  const F2=[['convenioId','Convenio','sel',1],['nombre','Nombre','text',1],['cargo','Cargo o función','text',0],['telefono','Teléfono','tel',0],['correo','Correo','email',0],['tipo','Tipo de contacto','list',0],['fuente','Fuente / soporte','text',0]];
+  const body=`<form id="xf" novalidate><fieldset><legend>Datos del contacto</legend><div class="fgrid">${F2.map(([k,l,t,r])=>{
+    const star=r?'<span class="star">*</span>':'';let inp;
+    if(t==='sel')inp=`<select class="sel" id="x_${k}" name="${k}"><option value="">Elegir convenio…</option>${S.convenios.map(c=>`<option value="${esc(c.id)}" ${x[k]===c.id?'selected':''}>${esc(c.aliado)} (${esc(c.id)})</option>`).join('')}</select>`;
+    else if(t==='list')inp=`<input class="inp" id="x_${k}" name="${k}" list="dl-tc" value="${esc(x[k])}"><datalist id="dl-tc">${TIPOS_CONTACTO.map(o=>`<option value="${o}">`).join('')}</datalist>`;
+    else inp=`<input class="inp" id="x_${k}" name="${k}" type="${t}" value="${esc(x[k])}">`;
+    return `<div class="field ${k==='convenioId'||k==='fuente'?'full':''}" data-f="${k}"><label for="x_${k}">${l}${star}</label>${inp}<div class="err" hidden></div></div>`}).join('')}</div></fieldset></form>`;
+  openDrawer(isNew?'Nuevo contacto':x.nombre,'',body,`<button class="btn pri" id="sv">${isNew?'Agregar contacto':'Guardar cambios'}</button><button class="btn" id="cn">Cancelar</button><span style="flex:1"></span>${!isNew?'<button class="btn sm danger" id="dl">Eliminar</button>':''}`);
+  const f=$('#xf');$('#cn').onclick=closeDrawer;
+  if(!canEdit()){$$('#xf input,#xf select').forEach(e=>e.disabled=true);['sv','dl'].forEach(i=>{const b=$('#'+i);if(b)b.hidden=true});$('#cn').textContent='Cerrar'}
+  $('#sv').onclick=()=>{
+    const o={};F2.forEach(([k])=>o[k]=f.elements[k].value.trim());let bad=0;
+    $$('.field',f).forEach(e=>{e.classList.remove('bad');$('.err',e).hidden=true});
+    const err=(k,m)=>{bad++;const e=$(`[data-f="${k}"]`,f);e.classList.add('bad');const r=$('.err',e);r.textContent=m;r.hidden=false};
+    if(!o.convenioId)err('convenioId','Elige a qué convenio pertenece.');
+    if(!o.nombre)err('nombre','Escribe el nombre o la función del contacto.');
+    if(o.correo&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.correo))err('correo','Escribe un correo válido.');
+    if(bad){toast('Revisa los campos marcados','err');return}
+    if(isNew){o.uid=uid();S.contactos.push(o)}else S.contactos[i]=Object.assign({},S.contactos[i],o);
+    save();closeDrawer();toast('Contacto guardado');render();
+  };
+  if(!isNew){let armed=false;$('#dl').onclick=function(){if(!armed){armed=true;this.textContent='Confirmar: eliminar';setTimeout(()=>{armed=false;if(this.isConnected)this.textContent='Eliminar'},4000);return}S.contactos.splice(i,1);save();closeDrawer();toast('Contacto eliminado');render()}}
+}
+
+/* ---------- Reportes ---------- */
+function hbars(items,opt={}){
+  const max=opt.max||Math.max(1,...items.map(i=>i.v));
+  return `<div class="hb">${items.map(i=>`<span class="lab" title="${esc(i.l)}">${esc(i.l)}</span><div class="trk"><i class="${i.o?'o':''}" style="width:${Math.max(i.v?3:0,i.v/max*100)}%"></i></div><b class="tnum">${esc(i.t??i.v)}</b>`).join('')}</div>`;
+}
+function monthChart(){
+  const t=today();const ms=[];for(let i=0;i<12;i++){const d=new Date(t.getFullYear(),t.getMonth()+i,1);ms.push({y:d.getFullYear(),m:d.getMonth(),n:0})}
+  S.convenios.forEach(c=>{if(!c.vencimiento||c.estado==='Inactivo')return;const [y,m]=c.vencimiento.split('-').map(Number);const slot=ms.find(x=>x.y===y&&x.m===m-1);if(slot)slot.n++});
+  const mx=Math.max(1,...ms.map(x=>x.n));const W=600,H=170,bw=34,gap=(W-12*bw)/13;
+  return `<svg class="mchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Convenios que vencen por mes en los próximos 12 meses" style="width:100%;height:auto">${ms.map((x,i)=>{const h=x.n/mx*100;const X=gap+i*(bw+gap);return `<rect class="b ${x.n?'':'z'}" x="${X}" y="${130-(x.n?h:4)}" width="${bw}" height="${x.n?h:4}" rx="6"/>${x.n?`<text class="v" x="${X+bw/2}" y="${124-h}" text-anchor="middle">${x.n}</text>`:''}<text x="${X+bw/2}" y="152" text-anchor="middle">${MESES[x.m]}</text>${x.m===0||i===0?`<text x="${X+bw/2}" y="166" text-anchor="middle">${x.y}</text>`:''}`}).join('')}</svg>`;
+}
+function resumenTexto(){
+  const R=S.convenios,n=R.length,cnt=e=>R.filter(c=>estadoShown(c)===e).length;
+  const act=cnt('Activo'),pub=R.filter(isPublic).length;
+  const sinVenc=R.filter(c=>c.estado==='Activo'&&!c.vencimiento).length;
+  const sinDesc=R.filter(c=>c.estado==='Activo'&&discount(c)==null).length;
+  const prox=R.filter(c=>c.vencimiento&&c.estado!=='Inactivo'&&daysTo(c.vencimiento)<=90).length;
+  const inc=R.filter(c=>missing(c).length).length;
+  const secs=[...new Set(R.map(c=>c.sector).filter(Boolean))].map(s=>({s,a:activosEnSector(s)})).filter(x=>x.a<=1).map(x=>x.s);
+  const top=R.filter(c=>c.estado!=='Inactivo').map(c=>({c,r:ruta(c)})).sort((a,b)=>b.r.urg-a.r.urg).slice(0,3).map(x=>`${x.c.aliado}: ${(x.r.steps.find(s=>!s.done)||{text:'al día'}).text}`);
+  return [`Corte: ${fmtDate(localISO())}`,
+   `El portafolio tiene ${n} registros: ${act} activos, ${cnt('En formalización')} en formalización, ${cnt('Por validar')} por validar, ${cnt('Prospecto')} prospectos y ${cnt('Vencido')+cnt('Inactivo')} vencidos o inactivos.`,
+   `De los ${act} activos, ${pub} se muestran hoy a los asociados en el sitio de beneficios.`,
+   `Información: ${n-inc} de ${n} registros tienen todos los campos obligatorios; ${sinVenc} activos no tienen fecha de vencimiento y ${sinDesc} no tienen un descuento identificado.`,
+   prox?`Atención: ${prox} ${plural(prox,'convenio vence','convenios vencen')} en los próximos 90 días o ya venció.`:'Ningún convenio vence en los próximos 90 días.',
+   secs.length?`Sectores con cobertura mínima o nula: ${secs.join(', ')}.`:'Todos los sectores registrados tienen al menos dos convenios activos.',
+   top.length?'Prioridades inmediatas:\n- '+top.join('\n- '):''].filter(Boolean).join('\n\n');
+}
+function vReportes(v){
+  const R=S.convenios;
+  const funnel=['Prospecto','Por validar','En formalización','Activo'].map(e=>({l:e,v:R.filter(c=>estadoShown(c)===e).length,o:e!=='Activo'}));
+  const rank=R.filter(c=>c.estado==='Activo').map(c=>({c,u:utilidad(c).score})).sort((a,b)=>b.u-a.u).slice(0,10).map(x=>({l:x.c.aliado,v:x.u,t:x.u,o:false}));
+  const secs=[...new Set(R.map(c=>c.sector).filter(Boolean))];
+  const qual=secs.map(s=>{const L=R.filter(c=>c.sector===s);return {l:s,v:Math.round(L.reduce((a,c)=>a+completeness(c),0)/L.length),n:L.length}}).sort((a,b)=>a.v-b.v).map(x=>({l:x.l,v:x.v,t:x.v+'%',o:x.v<60}));
+  const cov=secs.map(s=>({l:s,v:activosEnSector(s),o:activosEnSector(s)<=1})).sort((a,b)=>b.v-a.v);
+  const gaps=[['Activos sin descuento identificado',R.filter(c=>c.estado==='Activo'&&discount(c)==null)],['Activos sin fecha de vencimiento',R.filter(c=>c.estado==='Activo'&&!c.vencimiento)],['Sin ningún contacto registrado',R.filter(c=>c.estado!=='Inactivo'&&empty(c.contacto)&&empty(c.correo)&&empty(c.telefono)&&!contactosDe(c.id).length)],['Activos que no se muestran a los asociados',R.filter(c=>c.estado==='Activo'&&!isPublic(c))]];
+  v.innerHTML=`
+  <div class="head"><div><h2>Reportes</h2><p>Lectura del portafolio para tomar decisiones y para presentar a gerencia. Se calculan con los datos que están hoy en el aplicativo.</p></div>
+    <div class="row noprint">${inViewer?'':'<button class="btn" id="pr">Imprimir o guardar en PDF</button>'}<button class="btn pri" id="rx">Descargar Excel</button></div></div>
+  <section class="card pad" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3>Resumen para la gerencia</h3><button class="btn sm noprint" id="cs">Copiar texto</button></div><div class="sumtxt" id="st" style="margin-top:12px">${esc(resumenTexto())}</div></section>
+  <div class="grid g-2">
+   <section class="card pad"><h3>De la idea al convenio activo</h3><p class="muted small" style="margin:4px 0 14px">Cuántos registros hay en cada etapa.</p>${hbars(funnel)}</section>
+   <section class="card pad"><h3>Convenios que vencen, mes a mes</h3><p class="muted small" style="margin:4px 0 8px">Próximos 12 meses. Los activos sin fecha no aparecen aquí.</p>${monthChart()}</section>
+   <section class="card pad"><h3>Los 10 activos más útiles para Cooprudea</h3><p class="muted small" style="margin:4px 0 14px">Indicador orientativo de 0 a 100 (descuento, vigencia, información y cobertura del sector).</p>${rank.length?hbars(rank,{max:100}):'<div class="empty">No hay convenios activos.</div>'}</section>
+   <section class="card pad"><h3>Convenios activos por sector</h3><p class="muted small" style="margin:4px 0 14px">En verde menta, los sectores con uno o ningún convenio activo.</p>${hbars(cov)}</section>
+   <section class="card pad"><h3>Calidad de la información por sector</h3><p class="muted small" style="margin:4px 0 14px">Promedio de columnas visibles diligenciadas. En verde menta, por debajo de 60%.</p>${hbars(qual,{max:100})}</section>
+   <section class="card pad"><h3>Brechas por resolver</h3><p class="muted small" style="margin:4px 0 8px">Abre cada una para ver qué convenios son.</p>
+     ${gaps.map(([t,L])=>`<details style="padding:8px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:10px"><span>${t}</span><b class="tnum">${L.length}</b></summary>${L.length?`<ul class="sim" style="margin-top:6px">${L.map(c=>`<li>${esc(c.aliado)}</li>`).join('')}</ul>`:'<p class="muted small" style="margin-top:6px">Ninguno. Bien.</p>'}</details>`).join('')}</section>
+  </div>`;
+  $('#cs').onclick=()=>copyText($('#st').textContent);
+  $('#rx').onclick=()=>exportXLSX();
+  const pr=$('#pr');if(pr)pr.onclick=()=>window.print();
+}
+
+/* ---------- Columnas ---------- */
+function vColumnas(v){
+  const used=new Set(S.cols.map(c=>c.key));
+  v.innerHTML=`<div class="head"><div><h2>Columnas</h2><p>Define qué datos guarda cada convenio. Marca como obligatoria la información sin la cual un registro no sirve: el formulario no deja guardar si falta. Si marcas una columna como obligatoria, los convenios que ya existen y no la tienen quedan marcados como incompletos y aparecen en su hoja de ruta.</p></div></div>
+  <div class="card"><div class="tbl-wrap" style="max-height:none"><table><thead><tr>${['Orden','Columna','Tipo','Obligatoria','Visible','Opciones',''].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>
+  ${S.cols.map((k,i)=>`<tr style="cursor:default"><td style="white-space:nowrap"><button class="btn sm" data-up="${i}" ${i===0?'disabled':''} aria-label="Subir">↑</button> <button class="btn sm" data-dn="${i}" ${i===S.cols.length-1?'disabled':''} aria-label="Bajar">↓</button></td>
+   <td><b>${esc(k.label)}</b>${k.core?' <span class="tag">base</span>':' <span class="tag">tuya</span>'}</td><td>${TYPES[k.type]}</td>
+   <td><label class="row"><input type="checkbox" data-rq="${i}" ${k.required?'checked':''} ${k.lock?'disabled':''}> ${k.required?'Sí':'No'}</label></td>
+   <td><input type="checkbox" data-vs="${i}" ${k.visible?'checked':''} ${k.lock?'disabled':''} aria-label="Visible"></td>
+   <td>${k.type==='select'&&!k.core?`<input class="inp" style="min-width:180px" data-op="${i}" value="${esc((k.options||[]).join(', '))}" aria-label="Opciones separadas por coma">`:(k.options?esc(k.options.join(', ')):'—')}</td>
+   <td>${k.core?'':`<button class="btn sm danger" data-del="${i}">Quitar</button>`}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="grid g-2" style="margin-top:16px">
+   <section class="card pad"><h3>Agregar una columna</h3><form id="nf" novalidate style="display:grid;gap:12px;margin-top:14px">
+     <div class="field"><label for="n_l">Nombre de la columna<span class="star">*</span></label><input class="inp" id="n_l" placeholder="Ej. Persona que atiende en Cooprudea"><div class="err" id="n_e" hidden></div></div>
+     <div class="field"><label for="n_t">Tipo de dato</label><select class="sel" id="n_t">${Object.entries(TYPES).filter(([k])=>k!=='list').map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+     <div class="field" id="n_ow" hidden><label for="n_o">Opciones (separadas por coma)</label><input class="inp" id="n_o" placeholder="Alta, Media, Baja"></div>
+     <label class="row"><input type="checkbox" id="n_r"> Hacerla obligatoria</label>
+     <div><button class="btn pri" type="submit">Agregar columna</button></div></form></section>
+   <section class="card pad"><h3>Columnas sugeridas</h3><p class="muted small" style="margin:4px 0 12px">Pensadas para medir qué tan útil es cada convenio. Un clic las agrega.</p>
+     <div class="fchips">${SUGERIDAS.filter(s=>!used.has(s.key)).map(s=>`<button class="btn sm" data-sg="${s.key}">+ ${esc(s.label)}</button>`).join('')||'<span class="muted small">Ya agregaste todas.</span>'}</div></section></div>`;
+  const chg=()=>{save();render()};
+  $$('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[S.cols[i-1],S.cols[i]]=[S.cols[i],S.cols[i-1]];chg()});
+  $$('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;[S.cols[i+1],S.cols[i]]=[S.cols[i],S.cols[i+1]];chg()});
+  $$('[data-rq]').forEach(b=>b.onchange=()=>{S.cols[+b.dataset.rq].required=b.checked;chg()});
+  $$('[data-vs]').forEach(b=>b.onchange=()=>{S.cols[+b.dataset.vs].visible=b.checked;chg()});
+  $$('[data-op]').forEach(b=>b.onchange=()=>{S.cols[+b.dataset.op].options=b.value.split(',').map(x=>x.trim()).filter(Boolean);chg()});
+  $$('[data-del]').forEach(b=>{let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='¿Seguro? Se borran sus datos';setTimeout(()=>{armed=false;if(b.isConnected)b.textContent='Quitar'},4000);return}const k=S.cols[+b.dataset.del];S.convenios.forEach(c=>delete c[k.key]);S.cols.splice(+b.dataset.del,1);chg()}});
+  $$('[data-sg]').forEach(b=>b.onclick=()=>{const s=SUGERIDAS.find(x=>x.key===b.dataset.sg);S.cols.push(Object.assign({group:'Campos adicionales',required:false,visible:true,core:false},clone(s)));chg();toast('Columna agregada')});
+  $('#n_t').onchange=()=>{$('#n_ow').hidden=$('#n_t').value!=='select'};
+  $('#nf').onsubmit=e=>{e.preventDefault();
+    const l=$('#n_l').value.trim(),t=$('#n_t').value;const er=$('#n_e');er.hidden=true;
+    if(!l){er.textContent='Escribe el nombre de la columna.';er.hidden=false;return}
+    let key=slug(l)||'col';if(S.cols.some(c=>c.key===key||c.label.toLowerCase()===l.toLowerCase())){er.textContent='Ya existe una columna con ese nombre.';er.hidden=false;return}
+    const k={key,label:l,type:t,group:'Campos adicionales',required:$('#n_r').checked,visible:true,core:false};
+    if(t==='select'){k.options=$('#n_o').value.split(',').map(x=>x.trim()).filter(Boolean);if(!k.options.length){er.textContent='Escribe al menos una opción.';er.hidden=false;return}}
+    S.cols.push(k);chg();toast('Columna agregada');
+  };
+}
+
+/* ---------- Datos y app ---------- */
+const HDR_CONT=['ID convenio','Aliado','Nombre / contacto','Cargo o función','Teléfono','Correo','Tipo de contacto','Fuente / soporte'];
+function buildWB(){
+  const noon=iso=>iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?new Date(iso+'T12:00:00'):null;
+  const conv=S.convenios.map(c=>{const o={};S.cols.forEach(k=>{let val=c[k.key];o[k.label]=k.type==='date'?noon(val):(k.type==='number'&&!empty(val)?+val:(val??''))});return o});
+  const cont=S.contactos.map(x=>({'ID convenio':x.convenioId,'Aliado':(byId(x.convenioId)||{}).aliado||'','Nombre / contacto':x.nombre,'Cargo o función':x.cargo||'','Teléfono':x.telefono||'','Correo':x.correo||'','Tipo de contacto':x.tipo||'','Fuente / soporte':x.fuente||''}));
+  const rut=[];S.convenios.forEach(c=>{const r=ruta(c);r.steps.forEach(s=>rut.push({'ID':c.id,'Aliado':c.aliado,'Estado':estadoShown(c),'Ruta':r.name,'Paso':s.text,'Cumplido':s.done?'Sí':'No','Automático':s.auto?'Sí':'No'}))});
+  const wb=XLSX.utils.book_new();
+  const mk=(rows,hdr)=>XLSX.utils.json_to_sheet(rows,{header:hdr,cellDates:true,dateNF:'dd/mm/yyyy'});
+  const w1=mk(conv,S.cols.map(k=>k.label));w1['!cols']=S.cols.map(k=>({wch:k.type==='longtext'?50:k.type==='date'?14:24}));
+  XLSX.utils.book_append_sheet(wb,w1,'Convenios');
+  XLSX.utils.book_append_sheet(wb,mk(cont,HDR_CONT),'Contactos');
+  XLSX.utils.book_append_sheet(wb,mk(rut,['ID','Aliado','Estado','Ruta','Paso','Cumplido','Automático']),'Hojas de ruta');
+  const rs=resumenTexto().split('\n\n').map(t=>({'Resumen':t}));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rs),'Resumen');
+  return wb;
+}
+const stamp=()=>localISO();
+function exportXLSX(){
+  if(typeof XLSX==='undefined'){toast('El Excel necesita cargar su librería. Conéctate a internet y recarga.','err');return}
+  try{const out=XLSX.write(buildWB(),{bookType:'xlsx',type:'array',cellDates:true});saveFile(`Convenios Cooprudea Social ${stamp()}.xlsx`,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){toast('No se pudo generar el Excel','err')}
+}
+const csvOf=()=>csvFrom(S.cols.map(k=>k.label),S.convenios.map(c=>S.cols.map(k=>c[k.key])));
+const isoOf=v=>{
+  if(v==null||v==='')return '';
+  if(v instanceof Date){const d=new Date(v.getTime()+12*3600e3);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+  const m=/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(s);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:'';
+};
+function parseXLSX(buf){
+  const wb=XLSX.read(buf,{type:'array',cellDates:true});
+  const ws=wb.Sheets['Convenios']||wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+  let h=rows.findIndex(r=>r&&r.some(x=>String(x||'').trim()==='ID'));
+  if(h<0)throw new Error('No encontré la fila de encabezados (debe incluir la columna ID).');
+  const head=rows[h].map(x=>String(x||'').trim());
+  const map=head.map(l=>S.cols.find(k=>k.label.toLowerCase()===l.toLowerCase()));
+  const conv=[];
+  rows.slice(h+1).forEach(r=>{if(!r||empty(r[0]))return;const o={};map.forEach((k,i)=>{if(!k)return;let val=r[i];o[k.key]=k.type==='date'?isoOf(val):(val==null?'':String(val).trim())});conv.push(o)});
+  const out={conv,ignored:head.filter((l,i)=>l&&!map[i]),cont:[]};
+  const wc=wb.Sheets['Contactos'];
+  if(wc){const cr=XLSX.utils.sheet_to_json(wc,{header:1,raw:true,defval:null});const hi=cr.findIndex(r=>r&&r.some(x=>String(x||'').trim()==='ID convenio'));
+    if(hi>=0){const H=cr[hi].map(x=>String(x||'').trim());const g=(r,l)=>{const i=H.indexOf(l);return i<0||r[i]==null?'':String(r[i]).trim()};
+      cr.slice(hi+1).forEach(r=>{if(!r||empty(r[H.indexOf('ID convenio')]))return;out.cont.push({convenioId:g(r,'ID convenio'),nombre:g(r,'Nombre / contacto'),cargo:g(r,'Cargo o función'),telefono:g(r,'Teléfono'),correo:g(r,'Correo'),tipo:g(r,'Tipo de contacto'),fuente:g(r,'Fuente / soporte')})})}}
+  return out;
+}
+function qrSVG(url){
+  if(typeof qrcode==='undefined')return '';
+  const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true});
+}
+function vDatos(v){
+  const xl=typeof XLSX!=='undefined';
+  const url0=/^https?:/.test(location.href)&&!inViewer?location.href.split('#')[0]:'';
+  v.innerHTML=`<div class="head"><div><h2>Datos y app</h2><p>Aquí se saca el Excel para Power BI o para la gerencia, se hace la copia de seguridad, se trae información desde la base maestra y se comparte la app con un código QR.</p></div></div>
+  ${storageOK?'':'<div class="note bad"><b>Este navegador no permite guardar.</b> Los cambios se pierden al cerrar. Exporta una copia antes de salir.</div>'}
+  ${cloudOn()?'<div class="note ok"><b>Dónde viven los datos.</b> En la base de datos de Cooprudea Social en la nube, protegida con usuario y clave. Todo el equipo ve lo mismo y cada cambio queda guardado al instante. Aun así, descarga un Excel cada semana como copia de respaldo.</div>':'<div class="note warn"><b>Dónde viven los datos.</b> En esta versión se guardan en este navegador y este computador. Si Daniel o su reemplazo usan otro equipo, deben pasar los datos con una copia (JSON o Excel). La versión conectada a la nube, con usuarios y claves, guarda todo en un solo lugar para todo el equipo.</div>'}
+  <div class="grid g-2">
+   <section class="card pad"><h3>Sacar datos</h3><div style="display:grid;gap:12px;margin-top:14px">
+     <div class="row"><button class="btn pri" id="ex" ${xl?'':'disabled'}>Descargar Excel (4 hojas)</button><span class="muted small">Convenios, Contactos, Hojas de ruta y Resumen. Encabezado en la fila 1, listo para Power BI.</span></div>
+     <div class="row"><button class="btn" id="ec">Descargar CSV de convenios</button></div>
+     <div class="row"><button class="btn" id="ej">Copia de seguridad (JSON)</button><span class="muted small">Incluye columnas, contactos y avance de las hojas de ruta.</span></div></div></section>
+   <section class="card pad"><h3>Traer datos</h3><div style="display:grid;gap:12px;margin-top:14px">
+     ${canEdit()?`<div><label class="btn" for="ix" style="${xl?'':'opacity:.5'}">Importar Excel de convenios</label><input type="file" id="ix" class="srv" accept=".xlsx,.xls" ${xl?'':'disabled'}><div class="muted small" style="margin-top:6px">Acepta el formato de la Base maestra. Si el ID ya existe, actualiza ese convenio; si no, lo agrega. Nada se borra.</div></div>`:'<span class="muted small">Tu rol no permite importar datos.</span>'}
+     ${cloudOn()?'':'<div><label class="btn" for="ij">Restaurar copia (JSON)</label><input type="file" id="ij" class="srv" accept=".json"><div class="muted small" style="margin-top:6px">Reemplaza todo lo que hay por el contenido de la copia.</div></div>'}
+     <div id="imp"></div></div></section>
+   <section class="card pad"><h3>Compartir la app con un código QR</h3><p class="muted small" style="margin:4px 0 12px">Escribe la dirección donde quedó publicada la app. El QR sirve para abrirla desde el celular y, desde ahí, instalarla como app (en el menú del navegador: “Instalar app” o “Agregar a pantalla de inicio”).</p>
+     <div class="field"><label for="qu">Dirección de la app</label><input class="inp" id="qu" type="url" placeholder="https://…" value="${esc(url0)}"></div>
+     <div id="qr" style="margin-top:12px"></div></section>
+   ${cloudOn()?'':'<section class="card pad"><h3>Volver al inicio</h3><p class="muted small" style="margin:4px 0 12px">Borra los cambios y deja la base maestra del 14/12/2026 tal como vino.</p><button class="btn danger" id="rs">Restablecer datos iniciales</button></section>'}</div>`;
+  $('#ex').onclick=exportXLSX;
+  $('#ec').onclick=()=>saveFile(`Convenios Cooprudea Social ${stamp()}.csv`,new Blob([csvOf()],{type:'text/csv'}));
+  $('#ej').onclick=()=>saveFile(`Copia convenios ${stamp()}.json`,new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  const paintQR=()=>{const u=$('#qu').value.trim();const b=$('#qr');
+    if(!/^https?:\/\//.test(u)){b.innerHTML='<span class="muted small">Escribe una dirección que empiece por https://</span>';return}
+    const svg=qrSVG(u);if(!svg){b.innerHTML='<span class="muted small">El generador de QR no cargó. Revisa la conexión y recarga.</span>';return}
+    b.innerHTML=`<div class="qrbox">${svg}</div><div class="row" style="margin-top:10px"><button class="btn sm" id="qd">Descargar QR</button></div>`;
+    $('#qd').onclick=()=>saveFile('QR convenios Cooprudea.svg',new Blob([svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')],{type:'image/svg+xml'}));};
+  $('#qu').oninput=paintQR;paintQR();
+  if($('#ij'))$('#ij').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.convenios||!o.cols)throw 0;S=Object.assign(fresh(),o);save();toast('Copia restaurada');render()}catch(_){toast('Ese archivo no es una copia válida','err')}e.target.value=''};
+  if($('#ix'))$('#ix').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    try{const r=parseXLSX(await f.arrayBuffer());const nw=r.conv.filter(c=>!byId(c.id)).length,up=r.conv.length-nw;
+      $('#imp').innerHTML=`<div class="note info"><b>Vista previa:</b> ${nw} ${plural(nw,'convenio nuevo','convenios nuevos')}, ${up} por actualizar${r.cont.length?`, ${r.cont.length} contactos (se agregan los que no existan)`:''}.${r.ignored.length?`<br>Columnas que no existen aquí y se ignoran: ${r.ignored.map(esc).join(', ')}. Créalas en Columnas si las necesitas.`:''}<div class="row" style="margin-top:8px"><button class="btn pri sm" id="ok">Aplicar importación</button><button class="btn sm" id="no">Cancelar</button></div></div>`;
+      $('#no').onclick=()=>$('#imp').innerHTML='';
+      $('#ok').onclick=()=>{r.conv.forEach(o=>{const i=S.convenios.findIndex(c=>c.id===o.id);if(i<0)S.convenios.push(o);else S.convenios[i]=Object.assign({},S.convenios[i],o)});
+        r.cont.forEach(x=>{if(!S.contactos.some(y=>y.convenioId===x.convenioId&&y.nombre===x.nombre&&y.correo===x.correo))S.contactos.push(x)});
+        save();toast('Importación aplicada');render()};
+    }catch(err){$('#imp').innerHTML=`<div class="note bad">${esc(err.message||'No se pudo leer el archivo.')}</div>`}
+    e.target.value=''};
+  let armed=false;if($('#rs'))$('#rs').onclick=function(){if(!armed){armed=true;this.textContent='Confirmar: se pierden los cambios';setTimeout(()=>{armed=false;if(this.isConnected)this.textContent='Restablecer datos iniciales'},4000);return}S=fresh();save();toast('Datos restablecidos');render()};
+}
+
+/* ---------- arranque ---------- */
+(async function(){
+  const h=location.hash.slice(1);if(PUB.includes(h)||TABS.some(x=>x[0]===h))tab=h;
+  if(cloudOn()){
+    CLOUD.bind(()=>S);
+    try{
+      const p=await CLOUD.init();
+      if(p)await afterLogin(p);
+      else PUBROWS=await CLOUD.publicRows();
+    }catch(e){}
+    CLOUD.onSignedOut(()=>{ME=null;S=blank();CLOUD.active=false;tab='entrar';render()});
+  }
+  render();
+  if(cloudOn()&&ME&&ME.debeCambiar)openClave(true);
+  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!inViewer)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
